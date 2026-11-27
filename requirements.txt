@@ -1,0 +1,10 @@
+# Analysis scripts (no GPU): Python 3.11+
+numpy
+scikit-learn
+matplotlib
+# Stronger-checker rescoring (GPU recommended) and the notebooks
+torch
+transformers
+sentencepiece
+# Word build of the paper
+python-docx

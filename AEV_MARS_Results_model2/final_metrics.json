@@ -1,0 +1,83 @@
+{
+    "pubhealth": {
+        "rag_bm25": {
+            "n_claims": 200,
+            "accuracy": 0.56,
+            "macro_f1": 0.5272,
+            "macro_f1_ci95": [
+                0.4605,
+                0.5927
+            ],
+            "f1_support": 0.7333,
+            "f1_refute": 0.4742,
+            "f1_nei": 0.374,
+            "abstention_rate": 0.0,
+            "abstain_reasons": {},
+            "selective_accuracy": 0.56,
+            "hallucination_rate": 0.2328,
+            "contradiction_rate": 0.1045,
+            "grounding_rate": 0.8729,
+            "sentences_checked": 335
+        },
+        "rag_dense": {
+            "n_claims": 200,
+            "accuracy": 0.615,
+            "macro_f1": 0.5638,
+            "macro_f1_ci95": [
+                0.4937,
+                0.6262
+            ],
+            "f1_support": 0.7895,
+            "f1_refute": 0.5586,
+            "f1_nei": 0.3434,
+            "abstention_rate": 0.0,
+            "abstain_reasons": {},
+            "selective_accuracy": 0.615,
+            "hallucination_rate": 0.1963,
+            "contradiction_rate": 0.0818,
+            "grounding_rate": 0.8786,
+            "sentences_checked": 489
+        },
+        "self_consistency": {
+            "n_claims": 200,
+            "accuracy": 0.535,
+            "macro_f1": 0.4573,
+            "macro_f1_ci95": [
+                0.3919,
+                0.5223
+            ],
+            "f1_support": 0.7732,
+            "f1_refute": 0.2381,
+            "f1_nei": 0.3607,
+            "abstention_rate": 0.0,
+            "abstain_reasons": {},
+            "selective_accuracy": 0.535,
+            "hallucination_rate": 0.5227,
+            "contradiction_rate": 0.2045,
+            "grounding_rate": 0.5556,
+            "sentences_checked": 44
+        },
+        "aev_mars": {
+            "n_claims": 200,
+            "accuracy": 0.525,
+            "macro_f1": 0.4906,
+            "macro_f1_ci95": [
+                0.4216,
+                0.5573
+            ],
+            "f1_support": 0.7045,
+            "f1_refute": 0.382,
+            "f1_nei": 0.3852,
+            "abstention_rate": 0.195,
+            "abstain_reasons": {
+                "ungrounded": 32,
+                "low_confidence": 7
+            },
+            "selective_accuracy": 0.6087,
+            "hallucination_rate": 0.1304,
+            "contradiction_rate": 0.0261,
+            "grounding_rate": 0.9817,
+            "sentences_checked": 345
+        }
+    }
+}

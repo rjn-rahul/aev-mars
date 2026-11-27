@@ -1,0 +1,22 @@
+{
+  "probe": {
+    "scorer": 0.32022,
+    "llm": "Jupiter is the largest planet in our solar system."
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "gpu": "Tesla T4"
+  },
+  "config": {
+    "NUM_CLAIMS": {
+      "climate_fever": 300
+    },
+    "ABLATION_CLAIMS": 0,
+    "CONF_ABSTAIN": 0.5,
+    "GROUNDING_MIN": 0.5,
+    "BATCH_SIZE": 8,
+    "MAX_BATCH_TOKENS": 10000,
+    "CHUNK_CLAIMS": 8
+  }
+}

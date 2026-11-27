@@ -1,0 +1,5 @@
+Dataset,Method,N_Claims,Accuracy,Macro_F1,Macro_F1_CI_Low,Macro_F1_CI_High,Hallucination_Rate,Contradiction_Rate,Grounding_Rate,Sentences_Checked,Abstention_Rate,Selective_Accuracy
+pubhealth,rag_bm25,200,0.56,0.5272,0.4605,0.5927,0.2328,0.1045,0.8729,335,0.0,0.56
+pubhealth,rag_dense,200,0.615,0.5638,0.4937,0.6262,0.1963,0.0818,0.8786,489,0.0,0.615
+pubhealth,self_consistency,200,0.535,0.4573,0.3919,0.5223,0.5227,0.2045,0.5556,44,0.0,0.535
+pubhealth,aev_mars,200,0.525,0.4906,0.4216,0.5573,0.1304,0.0261,0.9817,345,0.195,0.6087

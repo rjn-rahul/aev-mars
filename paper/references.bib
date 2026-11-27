@@ -1,0 +1,406 @@
+% References in IEEE style (venue names use IEEE abbreviations; IEEEtran.bst numbers them in order of first citation).
+% Verified 17 Nov 2026:
+%   ACL Anthology BibTeX (pages, DOI, authors): thorne2018fever, wadden2020scifact, kotonya2020pubhealth, atanasova2020explanations,
+%     guo2022survey, reimers2019sbert, williams2018mnli, nie2020anli, lewis2020bart, manakul2023selfcheckgpt, min2023factscore,
+%     laban2022summac, honovich2022true, zha2023alignscore, gao2023alce, rashkin2023ais, jacovi2020faithful, kamath2020selective
+%   Official NeurIPS proceedings BibTeX: lewis2020rag, wang2020minilm, geifman2017selective (no pages listed), dettmers2023qlora, turpin2023unfaithful
+%   PMLR page: du2024debate.  Publisher page: robertson2009bm25.  Crossref: ji2023survey, nosek2018prereg, mcnemar1947, cohen1960kappa
+%   arXiv API (id, title, first author): diggelmann2020climatefever, qwen2025, jiang2023mistral, lanham2023faithfulness, kadavath2022know
+%   Not checked online (standard, well-known details): ICLR papers (no page numbers exist), holm1979, efron1993bootstrap, laurer_deberta_nli
+% DOI fields are kept for checking; IEEEtran.bst does not print them.
+
+@inproceedings{thorne2018fever,
+  author    = {James Thorne and Andreas Vlachos and Christos Christodoulopoulos and Arpit Mittal},
+  title     = {{FEVER}: A Large-scale Dataset for Fact Extraction and {VER}ification},
+  booktitle = {Proc. Conf. North Amer. Chapter Assoc. Comput. Linguistics: Human Lang. Technol. (NAACL-HLT)},
+  pages     = {809--819},
+  year      = {2018},
+  doi       = {10.18653/v1/N18-1074}
+}
+
+@inproceedings{wadden2020scifact,
+  author    = {David Wadden and Shanchuan Lin and Kyle Lo and Lucy Lu Wang and Madeleine van Zuylen and Arman Cohan and Hannaneh Hajishirzi},
+  title     = {Fact or Fiction: Verifying Scientific Claims},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages     = {7534--7550},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.emnlp-main.609}
+}
+
+@inproceedings{kotonya2020pubhealth,
+  author    = {Neema Kotonya and Francesca Toni},
+  title     = {Explainable Automated Fact-Checking for Public Health Claims},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages     = {7740--7754},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.emnlp-main.623}
+}
+
+@misc{diggelmann2020climatefever,
+  author       = {Thomas Diggelmann and Jordan Boyd-Graber and Jannis Bulian and Massimiliano Ciaramita and Markus Leippold},
+  title        = {{CLIMATE-FEVER}: A Dataset for Verification of Real-World Climate Claims},
+  howpublished = {arXiv:2012.00614},
+  year         = {2020}
+}
+
+@article{guo2022survey,
+  author  = {Zhijiang Guo and Michael Schlichtkrull and Andreas Vlachos},
+  title   = {A Survey on Automated Fact-Checking},
+  journal = {Trans. Assoc. Comput. Linguistics},
+  volume  = {10},
+  pages   = {178--206},
+  year    = {2022},
+  doi     = {10.1162/tacl_a_00454}
+}
+
+@inproceedings{atanasova2020explanations,
+  author    = {Pepa Atanasova and Jakob Grue Simonsen and Christina Lioma and Isabelle Augenstein},
+  title     = {Generating Fact Checking Explanations},
+  booktitle = {Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages     = {7352--7364},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.656}
+}
+
+@inproceedings{lewis2020rag,
+  author    = {Patrick Lewis and Ethan Perez and Aleksandra Piktus and Fabio Petroni and Vladimir Karpukhin and Naman Goyal and Heinrich K{\"u}ttler and Mike Lewis and Wen-tau Yih and Tim Rockt{\"a}schel and Sebastian Riedel and Douwe Kiela},
+  title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {33},
+  pages     = {9459--9474},
+  year      = {2020}
+}
+
+@inproceedings{wang2023selfconsistency,
+  author    = {Xuezhi Wang and Jason Wei and Dale Schuurmans and Quoc Le and Ed Chi and Sharan Narang and Aakanksha Chowdhery and Denny Zhou},
+  title     = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{du2024debate,
+  author    = {Yilun Du and Shuang Li and Antonio Torralba and Joshua B. Tenenbaum and Igor Mordatch},
+  title     = {Improving Factuality and Reasoning in Language Models through Multiagent Debate},
+  booktitle = {Proc. 41st Int. Conf. Mach. Learn. (ICML)},
+  series    = {PMLR},
+  volume    = {235},
+  pages     = {11733--11763},
+  year      = {2024}
+}
+
+@inproceedings{asai2024selfrag,
+  author    = {Akari Asai and Zeqiu Wu and Yizhong Wang and Avirup Sil and Hannaneh Hajishirzi},
+  title     = {Self-{RAG}: Learning to Retrieve, Generate, and Critique through Self-Reflection},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2024}
+}
+
+@article{robertson2009bm25,
+  author  = {Stephen Robertson and Hugo Zaragoza},
+  title   = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal = {Found. Trends Inf. Retr.},
+  volume  = {3},
+  number  = {4},
+  pages   = {333--389},
+  year    = {2009},
+  doi     = {10.1561/1500000019}
+}
+
+@inproceedings{reimers2019sbert,
+  author    = {Nils Reimers and Iryna Gurevych},
+  title     = {Sentence-{BERT}: Sentence Embeddings using {S}iamese {BERT}-Networks},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. and 9th Int. Joint Conf. Natural Lang. Process. (EMNLP-IJCNLP)},
+  pages     = {3982--3992},
+  year      = {2019},
+  doi       = {10.18653/v1/D19-1410}
+}
+
+@inproceedings{wang2020minilm,
+  author    = {Wenhui Wang and Furu Wei and Li Dong and Hangbo Bao and Nan Yang and Ming Zhou},
+  title     = {{MiniLM}: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {33},
+  pages     = {5776--5788},
+  year      = {2020}
+}
+
+@inproceedings{he2021deberta,
+  author    = {Pengcheng He and Xiaodong Liu and Jianfeng Gao and Weizhu Chen},
+  title     = {{DeBERTa}: Decoding-enhanced {BERT} with Disentangled Attention},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2021}
+}
+
+@inproceedings{he2023debertav3,
+  author    = {Pengcheng He and Jianfeng Gao and Weizhu Chen},
+  title     = {{DeBERTaV3}: Improving {DeBERTa} using {ELECTRA}-Style Pre-Training with Gradient-Disentangled Embedding Sharing},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{williams2018mnli,
+  author    = {Adina Williams and Nikita Nangia and Samuel R. Bowman},
+  title     = {A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference},
+  booktitle = {Proc. Conf. North Amer. Chapter Assoc. Comput. Linguistics: Human Lang. Technol. (NAACL-HLT)},
+  pages     = {1112--1122},
+  year      = {2018},
+  doi       = {10.18653/v1/N18-1101}
+}
+
+@inproceedings{nie2020anli,
+  author    = {Yixin Nie and Adina Williams and Emily Dinan and Mohit Bansal and Jason Weston and Douwe Kiela},
+  title     = {Adversarial {NLI}: A New Benchmark for Natural Language Understanding},
+  booktitle = {Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages     = {4885--4901},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.441}
+}
+
+@inproceedings{lewis2020bart,
+  author    = {Mike Lewis and Yinhan Liu and Naman Goyal and Marjan Ghazvininejad and Abdelrahman Mohamed and Omer Levy and Veselin Stoyanov and Luke Zettlemoyer},
+  title     = {{BART}: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension},
+  booktitle = {Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages     = {7871--7880},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.703}
+}
+
+@misc{laurer_deberta_nli,
+  author       = {Moritz Laurer},
+  title        = {{DeBERTa-v3-base-mnli-fever-anli}},
+  howpublished = {Hugging Face model card},
+  url          = {https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli},
+  note         = {Accessed: Nov. 2026}
+}
+
+@misc{qwen2025,
+  author       = {{Qwen Team}},
+  title        = {Qwen2.5 Technical Report},
+  howpublished = {arXiv:2412.15115},
+  year         = {2024}
+}
+
+@misc{jiang2023mistral,
+  author       = {Albert Q. Jiang and others},
+  title        = {Mistral {7B}},
+  howpublished = {arXiv:2310.06825},
+  year         = {2023}
+}
+
+@inproceedings{dettmers2023qlora,
+  author    = {Tim Dettmers and Artidoro Pagnoni and Ari Holtzman and Luke Zettlemoyer},
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {36},
+  pages     = {10088--10115},
+  year      = {2023}
+}
+
+@article{ji2023survey,
+  author  = {Ziwei Ji and Nayeon Lee and Rita Frieske and Tiezheng Yu and Dan Su and Yan Xu and Etsuko Ishii and Ye Jin Bang and Andrea Madotto and Pascale Fung},
+  title   = {Survey of Hallucination in Natural Language Generation},
+  journal = {ACM Comput. Surv.},
+  volume  = {55},
+  number  = {12},
+  pages   = {1--38},
+  year    = {2023},
+  doi     = {10.1145/3571730}
+}
+
+@inproceedings{manakul2023selfcheckgpt,
+  author    = {Potsawee Manakul and Adian Liusie and Mark Gales},
+  title     = {{SelfCheckGPT}: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages     = {9004--9017},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.557}
+}
+
+@inproceedings{min2023factscore,
+  author    = {Sewon Min and Kalpesh Krishna and Xinxi Lyu and Mike Lewis and Wen-tau Yih and Pang Wei Koh and Mohit Iyyer and Luke Zettlemoyer and Hannaneh Hajishirzi},
+  title     = {{FActScore}: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages     = {12076--12100},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.741}
+}
+
+@article{laban2022summac,
+  author  = {Philippe Laban and Tobias Schnabel and Paul N. Bennett and Marti A. Hearst},
+  title   = {{SummaC}: Re-Visiting {NLI}-based Models for Inconsistency Detection in Summarization},
+  journal = {Trans. Assoc. Comput. Linguistics},
+  volume  = {10},
+  pages   = {163--177},
+  year    = {2022},
+  doi     = {10.1162/tacl_a_00453}
+}
+
+@inproceedings{honovich2022true,
+  author    = {Or Honovich and Roee Aharoni and Jonathan Herzig and Hagai Taitelbaum and Doron Kukliansy and Vered Cohen and Thomas Scialom and Idan Szpektor and Avinatan Hassidim and Yossi Matias},
+  title     = {{TRUE}: Re-evaluating Factual Consistency Evaluation},
+  booktitle = {Proc. Conf. North Amer. Chapter Assoc. Comput. Linguistics: Human Lang. Technol. (NAACL-HLT)},
+  pages     = {3905--3920},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.naacl-main.287}
+}
+
+@inproceedings{zha2023alignscore,
+  author    = {Yuheng Zha and Yichi Yang and Ruichen Li and Zhiting Hu},
+  title     = {{AlignScore}: Evaluating Factual Consistency with a Unified Alignment Function},
+  booktitle = {Proc. 61st Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages     = {11328--11348},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.acl-long.634}
+}
+
+@inproceedings{gao2023alce,
+  author    = {Tianyu Gao and Howard Yen and Jiatong Yu and Danqi Chen},
+  title     = {Enabling Large Language Models to Generate Text with Citations},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages     = {6465--6488},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.398}
+}
+
+@article{rashkin2023ais,
+  author  = {Hannah Rashkin and Vitaly Nikolaev and Matthew Lamm and Lora Aroyo and Michael Collins and Dipanjan Das and Slav Petrov and Gaurav Singh Tomar and Iulia Turc and David Reitter},
+  title   = {Measuring Attribution in Natural Language Generation Models},
+  journal = {Comput. Linguistics},
+  volume  = {49},
+  number  = {4},
+  pages   = {777--840},
+  year    = {2023},
+  doi     = {10.1162/coli_a_00486}
+}
+
+@inproceedings{jacovi2020faithful,
+  author    = {Alon Jacovi and Yoav Goldberg},
+  title     = {Towards Faithfully Interpretable {NLP} Systems: How Should We Define and Evaluate Faithfulness?},
+  booktitle = {Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages     = {4198--4205},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.386}
+}
+
+@inproceedings{turpin2023unfaithful,
+  author    = {Miles Turpin and Julian Michael and Ethan Perez and Samuel R. Bowman},
+  title     = {Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {36},
+  pages     = {74952--74965},
+  year      = {2023}
+}
+
+@misc{lanham2023faithfulness,
+  author       = {Tamera Lanham and others},
+  title        = {Measuring Faithfulness in Chain-of-Thought Reasoning},
+  howpublished = {arXiv:2307.13702},
+  year         = {2023}
+}
+
+@inproceedings{geifman2017selective,
+  author    = {Yonatan Geifman and Ran El-Yaniv},
+  title     = {Selective Classification for Deep Neural Networks},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NIPS)},
+  volume    = {30},
+  year      = {2017}
+}
+
+@inproceedings{kamath2020selective,
+  author    = {Amita Kamath and Robin Jia and Percy Liang},
+  title     = {Selective Question Answering under Domain Shift},
+  booktitle = {Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages     = {5684--5696},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.503}
+}
+
+@misc{kadavath2022know,
+  author       = {Saurav Kadavath and others},
+  title        = {Language Models (Mostly) Know What They Know},
+  howpublished = {arXiv:2207.05221},
+  year         = {2022}
+}
+
+@article{nosek2018prereg,
+  author  = {Brian A. Nosek and Charles R. Ebersole and Alexander C. DeHaven and David T. Mellor},
+  title   = {The Preregistration Revolution},
+  journal = {Proc. Nat. Acad. Sci. USA},
+  volume  = {115},
+  number  = {11},
+  pages   = {2600--2606},
+  year    = {2018},
+  doi     = {10.1073/pnas.1708274114}
+}
+
+@article{mcnemar1947,
+  author  = {Quinn McNemar},
+  title   = {Note on the Sampling Error of the Difference between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  volume  = {12},
+  number  = {2},
+  pages   = {153--157},
+  year    = {1947},
+  doi     = {10.1007/BF02295996}
+}
+
+@article{holm1979,
+  author  = {Sture Holm},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scand. J. Statist.},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+@book{efron1993bootstrap,
+  author    = {Bradley Efron and Robert J. Tibshirani},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  address   = {New York, NY, USA},
+  year      = {1993}
+}
+
+@article{cohen1960kappa,
+  author  = {Jacob Cohen},
+  title   = {A Coefficient of Agreement for Nominal Scales},
+  journal = {Educ. Psychol. Meas.},
+  volume  = {20},
+  number  = {1},
+  pages   = {37--46},
+  year    = {1960},
+  doi     = {10.1177/001316446002000104}
+}
+
+% Added 26 Nov 2026 for the journal revision. tang2024minicheck and laurer2024less checked online (ACL Anthology, RePEc/Cambridge); fleiss1971kappa entered from the standard citation, not checked online
+@inproceedings{tang2024minicheck,
+  author    = {Liyan Tang and Philippe Laban and Greg Durrett},
+  title     = {{MiniCheck}: Efficient Fact-Checking of {LLMs} on Grounding Documents},
+  booktitle = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  year      = {2024},
+  pages     = {8818--8847},
+  doi       = {10.18653/v1/2024.emnlp-main.499}
+}
+
+@article{laurer2024less,
+  author  = {Moritz Laurer and Wouter van Atteveldt and Andreu Casas and Kasper Welbers},
+  title   = {Less Annotating, More Classifying: Addressing the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and {BERT-NLI}},
+  journal = {Political Anal.},
+  volume  = {32},
+  number  = {1},
+  pages   = {84--100},
+  year    = {2024},
+  doi     = {10.1017/pan.2023.20}
+}
+
+@article{fleiss1971kappa,
+  author  = {Joseph L. Fleiss},
+  title   = {Measuring Nominal Scale Agreement among Many Raters},
+  journal = {Psychol. Bull.},
+  volume  = {76},
+  number  = {5},
+  pages   = {378--382},
+  year    = {1971},
+  doi     = {10.1037/h0031619}
+}

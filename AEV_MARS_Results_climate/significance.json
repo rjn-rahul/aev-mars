@@ -1,0 +1,43 @@
+{
+  "climate_fever": [
+    {
+      "baseline": "rag_bm25",
+      "aev_only": 47,
+      "baseline_only": 55,
+      "p": 0.48843446453263273,
+      "macro_f1_diff": -0.0344,
+      "macro_f1_diff_ci95": [
+        -0.1046,
+        0.0323
+      ],
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "baseline": "rag_dense",
+      "aev_only": 53,
+      "baseline_only": 61,
+      "p": 0.5122548722298452,
+      "macro_f1_diff": -0.0403,
+      "macro_f1_diff_ci95": [
+        -0.116,
+        0.0358
+      ],
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "baseline": "self_consistency",
+      "aev_only": 64,
+      "baseline_only": 64,
+      "p": 1.0,
+      "macro_f1_diff": -0.0244,
+      "macro_f1_diff_ci95": [
+        -0.0983,
+        0.0464
+      ],
+      "p_holm": 1.0,
+      "significant": false
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "no_decomp": {
+    "n_claims": 100,
+    "accuracy": 0.66,
+    "macro_f1": 0.5779,
+    "macro_f1_ci95": [
+      0.4747,
+      0.6809
+    ],
+    "f1_support": 0.7294,
+    "f1_refute": 0.3077,
+    "f1_nei": 0.6966,
+    "abstention_rate": 0.13,
+    "abstain_reasons": {
+      "ungrounded": 13
+    },
+    "selective_accuracy": 0.7126,
+    "hallucination_rate": 0.1667,
+    "contradiction_rate": 0.0333,
+    "grounding_rate": 0.9348,
+    "sentences_checked": 150,
+    "delta_f1": 0.0251,
+    "delta_f1_ci95": [
+      0.0,
+      0.0858
+    ]
+  },
+  "no_utility": {
+    "n_claims": 100,
+    "accuracy": 0.53,
+    "macro_f1": 0.4594,
+    "macro_f1_ci95": [
+      0.348,
+      0.5677
+    ],
+    "f1_support": 0.5556,
+    "f1_refute": 0.24,
+    "f1_nei": 0.5825,
+    "abstention_rate": 0.14,
+    "abstain_reasons": {
+      "ungrounded": 14
+    },
+    "selective_accuracy": 0.6163,
+    "hallucination_rate": 0.1802,
+    "contradiction_rate": 0.027,
+    "grounding_rate": 0.9375,
+    "sentences_checked": 111,
+    "delta_f1": -0.0934,
+    "delta_f1_ci95": [
+      -0.226,
+      0.0416
+    ]
+  },
+  "no_critic": {
+    "n_claims": 100,
+    "accuracy": 0.65,
+    "macro_f1": 0.5531,
+    "macro_f1_ci95": [
+      0.4473,
+      0.6522
+    ],
+    "f1_support": 0.7059,
+    "f1_refute": 0.25,
+    "f1_nei": 0.7033,
+    "abstention_rate": 0.13,
+    "abstain_reasons": {
+      "ungrounded": 12,
+      "low_confidence": 1
+    },
+    "selective_accuracy": 0.7126,
+    "hallucination_rate": 0.1522,
+    "contradiction_rate": 0.0217,
+    "grounding_rate": 0.9545,
+    "sentences_checked": 138,
+    "delta_f1": 0.0003,
+    "delta_f1_ci95": [
+      -0.0795,
+      0.0843
+    ]
+  },
+  "no_abstention": {
+    "n_claims": 100,
+    "accuracy": 0.69,
+    "macro_f1": 0.6159,
+    "macro_f1_ci95": [
+      0.5061,
+      0.7184
+    ],
+    "f1_support": 0.75,
+    "f1_refute": 0.3704,
+    "f1_nei": 0.7273,
+    "abstention_rate": 0.0,
+    "abstain_reasons": {},
+    "selective_accuracy": 0.69,
+    "hallucination_rate": 0.235,
+    "contradiction_rate": 0.0437,
+    "grounding_rate": 0.8793,
+    "sentences_checked": 183,
+    "delta_f1": 0.0631,
+    "delta_f1_ci95": [
+      -0.0156,
+      0.1495
+    ]
+  },
+  "no_grounding": {
+    "n_claims": 100,
+    "accuracy": 0.67,
+    "macro_f1": 0.5845,
+    "macro_f1_ci95": [
+      0.4728,
+      0.686
+    ],
+    "f1_support": 0.7368,
+    "f1_refute": 0.3077,
+    "f1_nei": 0.7089,
+    "abstention_rate": 0.02,
+    "abstain_reasons": {
+      "low_confidence": 2
+    },
+    "selective_accuracy": 0.6837,
+    "hallucination_rate": 0.2472,
+    "contradiction_rate": 0.0449,
+    "grounding_rate": 0.875,
+    "sentences_checked": 178,
+    "delta_f1": 0.0317,
+    "delta_f1_ci95": [
+      -0.0676,
+      0.1327
+    ]
+  },
+  "full": {
+    "n_claims": 100,
+    "accuracy": 0.65,
+    "macro_f1": 0.5528,
+    "macro_f1_ci95": [
+      0.452,
+      0.6524
+    ],
+    "f1_support": 0.7294,
+    "f1_refute": 0.24,
+    "f1_nei": 0.6889,
+    "abstention_rate": 0.14,
+    "abstain_reasons": {
+      "ungrounded": 14
+    },
+    "selective_accuracy": 0.7093,
+    "hallucination_rate": 0.1973,
+    "contradiction_rate": 0.034,
+    "grounding_rate": 0.9111,
+    "sentences_checked": 147
+  }
+}
