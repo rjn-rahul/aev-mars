@@ -138,3 +138,27 @@ Among SUPPORT/REFUTE answers with at least one checked sentence, this is the sha
 - **Reason:** both labellers rely on simple English. SciFact evidence is research abstracts (median 728 words a row), and reading all 150 rows takes nearly 5 hours at 200 words a minute, not the 2 hours stated in the files. The rows were chosen by dataset only, not by Annotator 1 (an author)'s labels or by any gate or evaluator result.
 - **Analysis:** three-person agreement (Fleiss and pairwise Cohen kappa) is computed on these 100 rows only. SciFact rows keep Annotator 1 (an author)'s labels alone, and the paper says so.
 - **Final files:** `human_check_FINAL_A.xlsx` and `_B.xlsx`. The earlier `labeller` and `simple` files are not used.
+
+**27 November 2026: second-round labels received; analysis fixed before any agreement or key comparison.** Two non-author annotators returned their files (filled in Google Sheets, downloaded as .xlsx). Before this entry, only label counts were looked at: Annotator 2 S 125 / N 23 / U 2, Annotator 3 S 108 / N 34 / U 8 on Part 1; Part 2 Q1 Yes 26 / Partly 7 / No 7 and Yes 27 / Partly 7 / No 6.
+- **Deviation:** both used the first 150-row file (`human_check_labeller_*.xlsx`), not the simpler 100-row file, so they saw no practice page and also labelled the 50 SciFact rows. The item text was verified unchanged, cell by cell.
+- **Primary analysis (unchanged from 25 Nov), on the 50 PubHealth and 50 Climate-FEVER rows:**
+  - Fleiss' kappa over Annotator 1 (author), 2 and 3, on S vs N, using rows where all three decided. U is excluded, as in round 1. Pairwise Cohen's kappa uses rows where both decided.
+  - Each annotator's kappa against the gate and both evaluators.
+  - Human-judged hallucination before and after pruning for each annotator, plus a majority label (S or N with at least 2 of the 3 votes, otherwise left out), weighted to the real mix of kept and removed sentences with the round-1 method restricted to these two datasets. Same 2,000-resample bootstrap, seed 42.
+  - Part 2: shares of Yes, Partly and No (Q1) and of "lost a needed sentence" (Q2), by method, for each annotator. Agreement between the two by Cohen's kappa, unweighted.
+- **Exploratory:** the same statistics on all 150 rows, including SciFact.
+- **Not checkable:** whether annotators worked alone and without AI. This is asked of them directly and reported as their own statement.
+
+**27 November 2026 (later): annotators' statements and reporting decision.** Asked separately, both non-author annotators stated that they worked alone and used no AI tool. This cannot be verified. Because their Part 2 ratings agree unusually closely (39 of 40 identical on Q2), the paper reports the round-2 results cautiously:
+- per annotator as well as the majority
+- with the annotators' statement named as such
+- with the high agreement flagged
+- with a sensitivity check using Annotator 3 alone
+
+The decision was taken after the results were seen, and the paper says so.
+
+**27 November 2026 (later still): which human labels carry the weight. Decided after the results were seen.** The user is confident that Annotator 3 labelled the Part 1 sentences alone. Annotator 2's labels and both annotators' Part 2 ratings rest only on their statements.
+- **Main human evidence:** Annotator 3's Part 1 labels, beside the author's.
+- **Supplementary:** Annotator 2, the majority label and Fleiss' kappa, and all of Part 2.
+- **Why this does not favour the hypothesis:** Annotator 3's pruning result (0.187 to 0.084, CI [-0.193, -0.019]) is the least favourable of the significant results. Annotator 2 and the majority show larger drops.
+- The paper states that this weighting was chosen after the results were seen.

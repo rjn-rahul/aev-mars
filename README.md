@@ -15,6 +15,7 @@ Entailment Gate Predicts Correctness in LLM Fact Verification* (submitted to IEE
 | `PREREGISTRATION_confirm.md` | Dated analysis plans, written before each test was run |
 | `CHANGE_LOG_v2.md` | Dated log of every change and result |
 | `AEV_MARS_human_audit/` | First-round human check: blind sheet, key, and the labels of Annotator 1 (an author) |
+| `AEV_MARS_human_audit_round2/` | Second-round check: the sheet given to Annotators 2 and 3 (not authors), their labels, and the key |
 | `paper/` | LaTeX source of the paper, bibliography, figures, and the script that builds the IEEE Access Word file |
 
 `*_final.json` files hold, for every claim and method, the verdict, confidence, retrieved evidence and reasoning.
@@ -27,6 +28,7 @@ python AEV_MARS_audit_analysis.py . AEV_MARS_human_audit/labels_annotator1.csv
 python AEV_MARS_paper_numbers.py .
 python AEV_MARS_review_checks.py .
 python AEV_MARS_journal_numbers.py
+python AEV_MARS_audit_round2_analysis.py . AEV_MARS_human_audit/labels_annotator1.csv AEV_MARS_human_audit_round2/labels_annotator2.xlsx AEV_MARS_human_audit_round2/labels_annotator3.xlsx
 ```
 `AEV_MARS_robustness_check.py` and `AEV_MARS_diagnostic_step1.py` were run on Kaggle and read `/kaggle/input`;
 their outputs (`robust.json`, used by the others) are included. `AEV_MARS_stronger_checker.py` needs a GPU and the
@@ -46,6 +48,5 @@ redistributed here. The saved outputs quote claims and evidence from these datas
 - Left out on purpose:
   - *_checkpoint.json files that are byte-identical to the *_final.json next to them (ablation_checkpoint.json is kept)
   - audit_sheet_AI.csv / audit_sheet_completed.csv: AI-written labels, never used as human data
-  - the second-round human check (still being labelled; it is added when finished)
   - raw datasets, the fine-tuned scorer checkpoint, the Word template and manuscript files, drafts, private notes
-- The second-round human check (two annotators who are not authors) will be added when it is finished.
+- Second-round human check: the annotators filled the sheet in Google Sheets; their files are re-saved here with values only.

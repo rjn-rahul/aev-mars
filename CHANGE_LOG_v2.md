@@ -979,3 +979,20 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
   - **Cover letter draft:** `paper/make_cover_letter.py` -> `paper/submission/cover_letter.docx`, with red placeholders.
   - **Still open, by the user:** author names, affiliations, e-mails, ORCID, bios, funding, repository link, guide's AI-policy check, second-round human labels.
 
+- **Release folder (27 Nov 2026):** `make_release.py` writes `release/` (92 files, 39.4 MB, none over 25 MB) for the public GitHub repository. The first annotator's name is replaced in released copies; round-2 material, AI-written label sheets, duplicate checkpoints, datasets and the manuscript are left out. Tested by rerunning the 5 no-GPU scripts in a copy: all exit 0, and all 5 outputs are byte-identical to the released ones (journal_numbers: problems none).
+- **Repository live (27 Nov 2026):** https://github.com/rjn-rahul/aev-mars, public, MIT. All 92 release files are identical on GitHub (git blob hashes compared), plus LICENSE. Link added to the paper's Data and Code Availability section and to the cover letter; Word file, PDF and letter rebuilt.
+- **Second-round human check analysed (27 Nov 2026; `AEV_MARS_audit_round2_analysis.py` -> `audit_round2_results.json`; plan in `PREREGISTRATION_confirm.md` 27 Nov):**
+  - **Files:** Annotators 2 and 3 (not authors) returned complete files (`human_check_Ko.xlsx`, `human_check_As.xlsx`), made in Google Sheets from the first 150-row version. The text matches the sheet; three claims carry a leading apostrophe added by Sheets.
+  - **Primary, 100 PubHealth + Climate-FEVER rows:**
+    - Fleiss kappa 0.273 [0.119, 0.418] over 3 annotators, n 95.
+    - Pairwise Cohen kappa: A1-A2 0.247, A1-A3 0.187, A2-A3 0.450.
+    - Humans vs the gate: kappa 0.10 to 0.21.
+    - Human-judged hallucination before and after pruning: A1 0.280 to 0.229 (CI includes 0); A2 0.207 to 0.083 [-0.206, -0.038]; A3 0.187 to 0.084 [-0.193, -0.019]; majority 0.207 to 0.064 [-0.228, -0.053]. Evaluator 1 shows 0.398 to 0.061.
+  - **Exploratory, all 150 rows:** Fleiss 0.171; majority 0.171 to 0.057 [-0.176, -0.050].
+  - **Part 2, 40 pruned explanations:**
+    - Still gives a reason: Yes 26 and 27, Partly 7 and 7, No 7 and 6. A needed sentence was lost in 28% and 30%.
+    - AEV-MARS was rated lowest (Yes 5 and 4 of 10; lost 40% and 50%).
+    - A2-A3 agreement: Q1 90% (kappa 0.80); Q2 98% (kappa 0.94, 39 of 40 identical).
+  - **Caution:** the A2-A3 agreement in Part 2 is much higher than in Part 1 or any earlier pair. Independence and no-AI use cannot be checked from the files, so the user is asking the annotators directly before anything enters the paper.
+- **Round-2 reporting (27 Nov 2026):** both annotators said they worked alone and without AI. The user chose cautious reporting (see `PREREGISTRATION_confirm.md`, 27 Nov later). Paper updated: human-check section and Table XIII, abstract, contributions, discussion, limitations, conclusion.
+- **Human evidence weighting (27 Nov 2026):** at the user's request, the paper treats Annotator 3's sentence labels as the main human evidence and the rest of round 2 as supplementary, stated as a post-results decision (`PREREGISTRATION_confirm.md`). Abstract, contributions, human-check section, Table XIII note, discussion, limitations and conclusion updated.
