@@ -996,3 +996,18 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
   - **Caution:** the A2-A3 agreement in Part 2 is much higher than in Part 1 or any earlier pair. Independence and no-AI use cannot be checked from the files, so the user is asking the annotators directly before anything enters the paper.
 - **Round-2 reporting (27 Nov 2026):** both annotators said they worked alone and without AI. The user chose cautious reporting (see `PREREGISTRATION_confirm.md`, 27 Nov later). Paper updated: human-check section and Table XIII, abstract, contributions, discussion, limitations, conclusion.
 - **Human evidence weighting (27 Nov 2026):** at the user's request, the paper treats Annotator 3's sentence labels as the main human evidence and the rest of round 2 as supplementary, stated as a post-results decision (`PREREGISTRATION_confirm.md`). Abstract, contributions, human-check section, Table XIII note, discussion, limitations and conclusion updated.
+
+- **32B run prepared (27 Nov 2026, evening):** plan entry written first in `PREREGISTRATION_confirm.md` (27 Nov, evening).
+  - **Notebook:** `AEV_MARS_Kaggle_model4.ipynb`, built by `make_kaggle_model4_notebook.py` from the 14B notebook. Cells changed: 0, 3, 10, 11, 21, 30-33; code cells parse.
+  - **Model:** `unsloth/Qwen2.5-32B-Instruct-bnb-4bit` (NF4, double quant), with the official `Qwen/Qwen2.5-32B-Instruct` tokenizer. Checked against the official repo: same generation_config (repetition_penalty 1.05, temperature 0.7, top_p 0.8, top_k 20), same architecture (64 layers, hidden 5120, vocab 152,064; sliding window off in both).
+  - **Loading:** fp16 compute is forced on every 4-bit layer (the saved copy says bf16). Split across both T4s (8 / 12 GiB caps). `MAX_BATCH_TOKENS` 6000.
+  - **Not tested on a GPU yet.** The first session will show speed, memory and splits. Expected time is about 15-20 h (2 sessions), scaled from the 14B run's 6.4 h.
+- **32B session 1 failed at model loading (27 Nov 2026, night):** `device_map="auto"` with 8/12 GiB caps tried to place modules on the CPU (bnb 4-bit refuses). Fixed with an explicit split (layers 0-23 on GPU 0, 24-63 plus norm and lm_head on GPU 1). Notebook rebuilt; plan note added. No claims had run.
+- **32B run finished (28 Nov 2026, from the Kaggle log the user pasted):** one session, 26,660 s (7.4 h), 0 out-of-memory splits, peak 10.5 GB on GPU 0 and 13.5 GB on GPU 1. 200 claims, 0 overlap with v3 or the confirmation run.
+  - **H1:** confirmed for all 4 methods (BM25 -0.153, Dense -0.116, SC -0.228, AEV-MARS -0.122; all intervals below 0).
+  - **H2:** confirmed vs SC (-0.444, CI [-0.518, -0.371]).
+  - **H3a:** confirmed, pooled grounding AUROC 0.525, CI [0.457, 0.606].
+  - **H3b:** confirmed, blocked-answer accuracy 0.730 (n=141), CI [0.641, 0.812].
+  - **F1:** no significant difference between AEV-MARS and any baseline. SC has the highest accuracy (0.600).
+  - **Note:** Dense grounding AUROC 0.402, CI of the difference [-0.41, -0.018], so grounding is inversely related to correctness for that method.
+  - These are from the log only. The result files still have to be downloaded and checked, including that the claims are the same 200 as the 14B run.

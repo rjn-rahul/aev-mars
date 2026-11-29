@@ -162,3 +162,31 @@ The decision was taken after the results were seen, and the paper says so.
 - **Supplementary:** Annotator 2, the majority label and Fleiss' kappa, and all of Part 2.
 - **Why this does not favour the hypothesis:** Annotator 3's pruning result (0.187 to 0.084, CI [-0.193, -0.019]) is the least favourable of the significant results. Annotator 2 and the majority show larger drops.
 - The paper states that this weighting was chosen after the results were seen.
+
+**27 November 2026 (evening): a 32B LLM run, fixed before running.** Reason: reviewers are likely to say the largest model is 14B. No 32B output exists yet.
+- **Model:** Qwen2.5-32B-Instruct, 4-bit NF4 with double quantization, which is the same scheme as the 14B run.
+  - **Weights:** the pre-quantized copy `unsloth/Qwen2.5-32B-Instruct-bnb-4bit` (19.2 GB, Apache-2.0).
+  - **Why pre-quantized:** the full weights are 65.5 GB, more than a Kaggle session can download and quantize safely.
+  - **Tokenizer and chat template:** from `Qwen/Qwen2.5-32B-Instruct`.
+  - **Compute:** fp16, as in the 14B run.
+- **Hardware deviation:** the model does not fit on one T4 (15.6 GB).
+  - The model is split across both T4s (`device_map="auto"`, at most 8 GiB on GPU 0 and 12 GiB on GPU 1). The small models stay on GPU 0.
+  - This affects speed only. The earlier "one GPU" rule existed for speed, not for results.
+- **Settings:** `MAX_BATCH_TOKENS` 6000, chosen now to lower the risk of the memory splits seen at 8000 in the 14B run.
+  - Everything else is unchanged: prompts, retrieval, scorer, gate, evaluator, thresholds and `CHUNK_CLAIMS`.
+  - Any memory splits are counted and reported, as for the 14B run.
+- **Claims:** the same 200 PubHealth claims as the Mistral and 14B runs (seed 44 draw), so all four LLMs are compared on identical claims.
+- **Methods:** the same four: BM25, Dense, SC and AEV-MARS.
+- **Notebook:** `AEV_MARS_Kaggle_model4.ipynb`, built by `make_kaggle_model4_notebook.py` from `AEV_MARS_Kaggle_model3.ipynb`. The only changes are the model, its loading and placement, the batch-token limit, and labels.
+- **Tests:** exactly as in the 23 November entries.
+  - **H1:** per method, interval entirely below 0.
+  - **H2:** AEV-MARS minus SC, interval entirely below 0.
+  - **H3a:** pooled grounding AUROC with an upper bound below 0.65.
+  - **H3b:** accuracy of answers the gate would block, with a lower bound above 0.5.
+  - **Secondary:** the F1 comparisons.
+  - **Afterwards, exploratory:** the stronger checkers (S1, S2), if GPU time allows.
+- **Reporting:** results are reported whatever they show, as a fifth run in the same tables, and not pooled with the other runs.
+  - If H3a fails for 32B, the paper says the gate's weakness as a correctness signal may shrink with model size, and narrows the claim to models of 14B and below.
+  - The run is not repeated or changed because of its results. If it cannot finish (for example memory errors or running out of quota), that is reported and no partial result is used for the tests.
+
+**27 November 2026 (night): 32B loading fix. No claim had been run.** Session 1 stopped while loading the model ("Some modules are dispatched on the CPU"): the 8 / 12 GiB caps given to `device_map="auto"` were too small for its size estimate. The caps are replaced by a fixed split: embeddings and layers 0-23 on GPU 0, layers 24-63, final norm and output layer on GPU 1 (`LLM_LAYERS_GPU0 = 24`). This changes placement only. The weights, settings, claims and tests are as planned.
