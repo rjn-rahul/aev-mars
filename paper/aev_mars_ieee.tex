@@ -28,12 +28,12 @@
 
 % Abstract rules (IEEE): 150-250 words, one paragraph, no abbreviations, equations or citations.
 \begin{abstract}
-Fact-checking systems built on large language models often test each sentence of their explanation against the retrieved evidence with a small entailment model and withhold the verdict when too little is supported. We asked whether such a grounding gate separates correct verdicts from wrong ones. We compared a multi-agent verifier with retrieval-augmented, self-consistency and debate baselines on scientific, health and climate claims, then ran tests fixed in writing beforehand on 800 unseen claims with three open language models. The gate's grounding score was a weak guide to correctness: the area under the receiver operating characteristic curve stayed between 0.45 and 0.56 in all four runs. On the health claims, 70 to 86 percent of the answers the gate would block were correct, but on the climate claims only 56 percent were, so that finding depends on the dataset. A larger checker trained for grounding carried a modest signal (0.59), so our conclusions are limited to small entailment gates. Using the same gate to delete unsupported sentences while keeping every verdict cut the share of sentences an evaluator judged unsupported by 14 to 41 percentage points for every method in every run, and two larger checkers confirmed the cut where we applied them. Our verifier was left without a supported sentence less often than self-consistency. An independent human annotator also found fewer unsupported sentences after pruning, though the drop was about a third as large. Grounding gates are better used to prune explanations than to decide verdicts.
+Fact-checking systems built on large language models often test each sentence of their explanation against the retrieved evidence with a small entailment model and withhold the verdict when too little is supported. We asked whether such a gate separates correct verdicts from wrong ones. We compared a multi-agent verifier with retrieval-augmented, self-consistency and debate baselines on scientific, health and climate claims, then ran tests fixed in writing beforehand on 800 unseen claims with four open language models of 7 to 32 billion parameters. The gate's grounding score was a weak guide to correctness: the area under the receiver operating characteristic curve stayed between 0.45 and 0.56 in all five runs. On health claims, 70 to 86 percent of the answers the gate would block were correct, but on climate claims only 56 percent were, so that finding is dataset-dependent. A larger checker trained for grounding carried a modest signal (0.59), so our conclusions are limited to small entailment gates. Using the same gate to delete unsupported sentences while keeping every verdict cut the share of sentences an evaluator judged unsupported by 12 to 41 percentage points for every method in every run, and two larger checkers confirmed it on the outputs they scored. Our verifier was left without a supported sentence less often than self-consistency. An independent human annotator also found fewer unsupported sentences after pruning, though the drop was about a third as large. Grounding gates are better used to prune explanations than to decide verdicts.
 \end{abstract}
-% src: journal_numbers.json model3.H3.pooled_auroc_g_mean 0.452, climate.H3 0.562, paper_numbers h3.confirm 0.502, model2 0.534 -> "0.45 to 0.56"
-% src: blocked_acc: model2 0.698, confirm 0.763, model3 0.859 -> "70 to 86"; climate 0.563 -> "56"; stronger.confirm.auroc_s2_mean 0.589
-% src: H1 diffs: smallest model2 SC -0.138, largest climate SC -0.413 -> "14 to 41"; stronger.*.pruning_judged_by_s1/s2; audit.h1.h
-% src: unseen claims: 300 (confirm) + 300 (climate) + 200 (model2; model3 reuses them) = 800
+% src: journal_numbers.json model3.H3.pooled_auroc_g_mean 0.452, climate.H3 0.562, model4.H3 0.525, paper_numbers h3.confirm 0.502, model2 0.534 -> "0.45 to 0.56"
+% src: blocked_acc: model2 0.698, model4 0.730, confirm 0.763, model3 0.859 -> "70 to 86"; climate 0.563 -> "56"; stronger.confirm.auroc_s2_mean 0.589
+% src: H1 diffs: smallest model4 rag_dense -0.116, largest climate SC -0.413 -> "12 to 41"; stronger.*.pruning_judged_by_s1/s2; audit.h1.h
+% src: unseen claims: 300 (confirm) + 300 (climate) + 200 (model2; model3 and model4 reuse them) = 800
 
 \begin{IEEEkeywords}
 explanation faithfulness, fact verification, hallucination, large language models, natural language inference, selective prediction
@@ -54,16 +54,16 @@ In our exploratory runs the gate lowered Macro F1 on all three datasets, by 0.05
 % Stage 4: contributions
 We tested this hypothesis in stages and wrote down and dated each confirmatory test before running it. This paper makes four contributions:
 \begin{itemize}
-\item \textbf{A test of the grounding assumption on 800 unseen claims.} In four runs with three LLMs (Qwen2.5-7B, Mistral-7B, and Qwen2.5-14B) and two datasets, the gate's grounding score predicted verdict correctness weakly or not at all. The area under the receiver operating characteristic curve (AUROC) ranged from 0.452 to 0.562, and every 95\% confidence interval (CI) stayed below 0.65. On PubHealth, 69.8\% to 85.9\% of the answers the gate would block were correct. On Climate-FEVER only 56.3\% were (CI [0.493, 0.634]), so this part of the hypothesis failed there (Section~\ref{sec:replic}).
+\item \textbf{A test of the grounding assumption on 800 unseen claims.} In five runs with four LLMs (Qwen2.5-7B, Mistral-7B, Qwen2.5-14B, and Qwen2.5-32B) and two datasets, the gate's grounding score predicted verdict correctness weakly or not at all. The area under the receiver operating characteristic curve (AUROC) ranged from 0.452 to 0.562, and every 95\% confidence interval (CI) stayed below 0.65. On PubHealth, 69.8\% to 85.9\% of the answers the gate would block were correct. On Climate-FEVER only 56.3\% were (CI [0.493, 0.634]), so this part of the hypothesis failed there (Section~\ref{sec:replic}).
 \item \textbf{A test with stronger checkers.} A large NLI model gave an AUROC of 0.422 on the unseen PubHealth claims. MiniCheck, a checker trained for grounding \cite{tang2024minicheck}, gave 0.589 with an upper bound of 0.658, which crossed the limit we had fixed in advance. As our plan required, we narrowed the claim to small NLI gates (Section~\ref{sec:stronger}).
-\item \textbf{Pruning in place of blocking.} Deleting unsupported sentences lowered the NLI-judged hallucination rate for all four methods in all four runs, by 13.8 to 41.3 percentage points, with all 16 intervals below zero. The drop held when the large NLI model and MiniCheck judged the sentences of the Qwen2.5-7B and Mistral-7B runs. After pruning, 9.5\% to 11.4\% of AEV-MARS answers had no supported sentence left, against 37.8\% to 45.7\% for Self-Consistency (SC) \cite{wang2023selfconsistency}. Judged by an independent human annotator, pruning lowered the unsupported share from 18.7\% to 8.4\%, about a third of the drop the NLI judges report (Sections~\ref{sec:confirm}, \ref{sec:pruneq}, and~\ref{sec:human}).
+\item \textbf{Pruning in place of blocking.} Deleting unsupported sentences lowered the NLI-judged hallucination rate for all four methods in all five runs, by 11.6 to 41.3 percentage points, with all 20 intervals below zero. The drop held when the large NLI model and MiniCheck judged the sentences of the Qwen2.5-7B and Mistral-7B runs. After pruning, 0\% to 11.4\% of AEV-MARS answers had no supported sentence left, against 37.8\% to 45.7\% for Self-Consistency (SC) \cite{wang2023selfconsistency}. Judged by an independent human annotator, pruning lowered the unsupported share from 18.7\% to 8.4\%, about a third of the drop the NLI judges report (Sections~\ref{sec:confirm}, \ref{sec:pruneq}, and~\ref{sec:human}).
 \item \textbf{A staged, checkable study:} exploratory runs on 907 claims, dated plans for every later test, labelled post hoc analyses, and released code, outputs, and change log.
 \end{itemize}
-% src: journal_numbers.json model3/climate .H3, h3.confirm, model2_scores H3; blocked_acc model2 0.698, model3 0.859; climate.H3.blocked_acc 0.563 ci [0.493, 0.634]
-% src: stronger.confirm.auroc_s1_mean 0.422, auroc_s2_mean 0.589 ci [0.516, 0.658]; H1 ranges: model2 -0.138 .. climate -0.413; 4 methods x 4 runs = 16
-% src: none_kept: model3 aev 0.095, climate aev 0.114 (confirm 0.107, model2 0.109); SC confirm 0.378, model3 0.386, climate 0.457
+% src: journal_numbers.json model3/climate/model4 .H3, h3.confirm, model2_scores H3; blocked_acc model2 0.698, model4 0.730, model3 0.859; climate.H3.blocked_acc 0.563 ci [0.493, 0.634]
+% src: stronger.confirm.auroc_s1_mean 0.422, auroc_s2_mean 0.589 ci [0.516, 0.658]; H1 ranges: model4 rag_dense -0.116 .. climate -0.413; 4 methods x 5 runs = 20
+% src: none_kept: model4 aev 0.000, model3 aev 0.095, climate aev 0.114 (confirm 0.107, model2 0.109); SC confirm 0.378, model3 0.386, model4 0.444, climate 0.457
 
-AEV-MARS is not the most accurate method we tested. On the first set of unseen claims, SC reached a Macro F1 of 0.578 against 0.530 for AEV-MARS before its gate (Holm-corrected $p = 0.023$), and in the three later runs no method was clearly best. We therefore present this work as an evaluation of a common design choice, with AEV-MARS as one of four systems under test.
+AEV-MARS is not the most accurate method we tested. On the first set of unseen claims, SC reached a Macro F1 of 0.578 against 0.530 for AEV-MARS before its gate (Holm-corrected $p = 0.023$), and in the four later runs no method was clearly best. We therefore present this work as an evaluation of a common design choice, with AEV-MARS as one of four systems under test.
 % src: confirm.summary.self_consistency.f1, confirm.summary.aev_mars.f1, confirm.F1_vs_aev.self_consistency.p_holm; journal_numbers *.F1
 
 \section{Related Work}
@@ -76,7 +76,7 @@ AEV-MARS is not the most accurate method we tested. On the first set of unseen c
 
 \section{The AEV-MARS Pipeline}
 \label{sec:system}
-Figure~\ref{fig:pipeline} shows the pipeline. In the main runs every LLM step uses Qwen2.5-7B-Instruct \cite{qwen2025}, loaded with 4-bit NormalFloat (NF4) quantization \cite{dettmers2023qlora} and decoded greedily. The replications swap in Mistral-7B-Instruct-v0.3 \cite{jiang2023mistral} or Qwen2.5-14B-Instruct and change nothing else.
+Figure~\ref{fig:pipeline} shows the pipeline. In the main runs every LLM step uses Qwen2.5-7B-Instruct \cite{qwen2025}, loaded with 4-bit NormalFloat (NF4) quantization \cite{dettmers2023qlora} and decoded greedily. The replications swap in Mistral-7B-Instruct-v0.3 \cite{jiang2023mistral}, Qwen2.5-14B-Instruct, or Qwen2.5-32B-Instruct and change nothing else. The 32B model was loaded from a copy already quantized with the same NF4 scheme and split across two GPUs, because it does not fit on one.
 
 \begin{figure}[t]
 \centering
@@ -173,11 +173,11 @@ Every result in Section~\ref{sec:results} carries one of these stage labels:
 \item \textbf{Exploratory (v3):} all six methods on the 907 claims above. Some pipeline fixes followed pilot runs on these claims.
 \item \textbf{Confirmatory:} before a second run, we wrote down and dated H1 and H2 and their tests, then ran AEV-MARS, SC, RAG (Dense), and RAG (BM25) on 300 PubHealth test claims absent from v3 (seed 43), with code, prompts, models, and thresholds unchanged.
 \item \textbf{Grounding test (post hoc, fixed before it was run):} after H1, H2, and the confirmation F1 were known, we developed H3 on v3 data, wrote it down, and ran it once, unchanged, on the confirmation claims. The F1 cost of the gate was already known, so H3b is weaker evidence there than H3a.
-\item \textbf{Replications (fixed before each run):} the same pipeline and tests with Mistral-7B on 200 further PubHealth claims (seed 44), with Qwen2.5-14B on the same 200 claims, and with Qwen2.5-7B on 300 Climate-FEVER claims from the untested 80\% (seed 45). In these runs H3 was tested before any result was seen.
+\item \textbf{Replications (fixed before each run):} the same pipeline and tests with Mistral-7B on 200 further PubHealth claims (seed 44), with Qwen2.5-14B and Qwen2.5-32B on the same 200 claims, and with Qwen2.5-7B on 300 Climate-FEVER claims from the untested 80\% (seed 45). In these runs H3 was tested before any result was seen.
 \item \textbf{Post hoc analyses:} a second evaluator, \texttt{facebook/bart-large-mnli} \cite{lewis2020bart}, gate thresholds of 0.3, 0.5, and 0.7, per-method AUROCs, and the quality of pruned explanations, all on saved outputs. The stronger-checker test and its consequence for our claims were written down before those models scored any study data.
 \end{itemize}
 The hypotheses and confirmation rules are: \textbf{H1}, pruning lowers each method's hallucination rate (interval entirely below 0). \textbf{H2}, pruning leaves no sentence less often for AEV-MARS, before its gate, than for SC (interval below 0). \textbf{H3a}, grounding is at best a weak predictor of correctness (upper bound of the pooled AUROC below 0.65). \textbf{H3b}, most answers the gate would block are correct (lower bound of their pooled accuracy above 0.5). \textbf{H3S}, H3a and H3b with each stronger checker in place of the gate, on the unseen PubHealth claims. We fixed in advance that if H3S-a failed for either checker, the title and abstract would be limited to the small gate. The plans and their dated amendments are released with the code. The LLMs ran on NVIDIA T4 GPUs on Kaggle with fixed per-chunk seeds, and the stronger checkers ran on a laptop GPU.
-% src: PREREGISTRATION_confirm.md (8 Nov plan; 12 Nov robustness; 13 Nov H3; 17 Nov Mistral; 23 Nov stronger checkers, 14B and Climate-FEVER); seeds 43/44/45 = SEED+1/+2/+3
+% src: PREREGISTRATION_confirm.md (8 Nov plan; 12 Nov robustness; 13 Nov H3; 17 Nov Mistral; 23 Nov stronger checkers, 14B and Climate-FEVER; 27 Nov 32B); seeds 43/44/45 = SEED+1/+2/+3
 
 \section{Results}
 \label{sec:results}
@@ -268,11 +268,11 @@ On accuracy, AEV-MARS before the gate beat RAG (BM25) ($\Delta$F1 $= +0.069$, CI
 
 \subsection{Replication across models and datasets (fixed before each run)}
 \label{sec:replic}
-Table~\ref{tab:replic} gives the four runs on unseen claims, and Table~\ref{tab:replicf1} their accuracy. \textbf{H1 held in every run:} all 16 intervals, four methods in four runs, lay below zero. The changes ranged from $-0.168$ to $-0.254$ with Qwen2.5-7B on PubHealth, $-0.258$ to $-0.413$ on Climate-FEVER, $-0.138$ to $-0.151$ with Mistral-7B, and $-0.162$ to $-0.301$ with Qwen2.5-14B. \textbf{H3a held in every run:} the gate's AUROC ranged from 0.452 to 0.562. \textbf{H3b held on PubHealth with all three LLMs and failed on Climate-FEVER}, where 56.3\% of blocked answers were correct against 60.6\% of passed ones. On Climate-FEVER the pooled AUROC interval also lay above 0.5 (CI [0.517, 0.607]), so the gate carries a weak signal there. Of the 307 wrong SUPPORT or REFUTE answers on these claims, 239 were given to claims whose gold label is NEI.
-% src: journal_numbers.json {model3,climate}.H1, .H3; model2_scores.json model2.H3; climate passed acc 0.606 and wrong-on-NEI 239/307 recomputed in scratchpad check_climate.py (CHANGE_LOG_v2.md 24 Nov)
+Table~\ref{tab:replic} gives the five runs on unseen claims, and Table~\ref{tab:replicf1} their accuracy. \textbf{H1 held in every run:} all 20 intervals, four methods in five runs, lay below zero. The changes ranged from $-0.168$ to $-0.254$ with Qwen2.5-7B on PubHealth, $-0.258$ to $-0.413$ on Climate-FEVER, $-0.138$ to $-0.151$ with Mistral-7B, $-0.162$ to $-0.301$ with Qwen2.5-14B, and $-0.116$ to $-0.228$ with Qwen2.5-32B. \textbf{H3a held in every run:} the gate's AUROC ranged from 0.452 to 0.562. \textbf{H3b held on PubHealth with all four LLMs and failed on Climate-FEVER}, where 56.3\% of blocked answers were correct against 60.6\% of passed ones. On Climate-FEVER the pooled AUROC interval also lay above 0.5 (CI [0.517, 0.607]), so the gate carries a weak signal there. Of the 307 wrong SUPPORT or REFUTE answers on these claims, 239 were given to claims whose gold label is NEI.
+% src: journal_numbers.json {model3,climate,model4}.H1, .H3; model2_scores.json model2.H3; climate passed acc 0.606 and wrong-on-NEI 239/307 recomputed in scratchpad check_climate.py (CHANGE_LOG_v2.md 24 Nov)
 
 \begin{table}[t]
-\caption{Tests Fixed Before Each Run, on Four Sets of Unseen Claims}
+\caption{Tests Fixed Before Each Run, in Five Runs on Unseen Claims}
 \label{tab:replic}
 \centering
 \footnotesize
@@ -289,40 +289,45 @@ Mistral-7B, PubHealth & 10.9 vs 53.4$^{\S}$ & 0.534 & 0.698 (215) \\
 (200) & [$-0.532$, $-0.327$] & [0.482, 0.587] & [0.621, 0.768] \\
 Qwen-14B, PubHealth & 9.5 vs 38.6 & 0.452 & 0.859 (135) \\
 (same 200) & [$-0.406$, $-0.178$] & [0.321, 0.591] & [0.768, 0.936] \\
+Qwen-32B, PubHealth & 0.0 vs 44.4 & 0.525 & 0.730 (141) \\
+(same 200) & [$-0.518$, $-0.371$] & [0.457, 0.606] & [0.641, 0.812] \\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{\columnwidth}{\footnotesize H1 held for all four methods in every run (Section~\ref{sec:replic}). H2: share of answers with no sentence left, AEV-MARS vs SC, with the interval of the difference. H3b: accuracy of the answers the gate would block (count). Qwen-7B, Qwen-14B: Qwen2.5-7B, Qwen2.5-14B. $^{\dagger}$Rule not met. $^{\S}$Post hoc, after repairing the SC sentence extraction (Section~\ref{sec:replic}). Brackets: 95\% CI.}
-% src: confirm.H1/H2 (paper_numbers.json), h3.confirm + grounding_signal_confirm.json; journal_numbers.json climate/model3 .H1 .H2 .H3; model2_analysis.json report.H1; model2_scores.json model2.H3; stronger_checker.json mistral_sc_repaired
+\parbox{\columnwidth}{\footnotesize H1 held for all four methods in every run (Section~\ref{sec:replic}). H2: share of answers with no sentence left, AEV-MARS vs SC, with the interval of the difference. H3b: accuracy of the answers the gate would block (count). Qwen-7B, -14B, -32B: Qwen2.5-7B, -14B, -32B. $^{\dagger}$Rule not met. $^{\S}$Post hoc, after repairing the SC sentence extraction (Section~\ref{sec:replic}). Brackets: 95\% CI.}
+% src: confirm.H1/H2 (paper_numbers.json), h3.confirm + grounding_signal_confirm.json; journal_numbers.json climate/model3/model4 .H1 .H2 .H3; model2_analysis.json report.H1; model2_scores.json model2.H3; stronger_checker.json mistral_sc_repaired
 \end{table}
 
 \begin{table}[t]
-\caption{Macro F1 in the Four Runs on Unseen Claims}
+\caption{Macro F1 in the Five Runs on Unseen Claims}
 \label{tab:replicf1}
 \centering
 \footnotesize
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
- & Qwen-7B & Qwen-7B & Mistral-7B & Qwen-14B \\
-Method & PubHealth & Climate & PubHealth & PubHealth \\
+ & Qwen-7B & Qwen-7B & Mistral-7B & Qwen-14B & Qwen-32B \\
+Method & PubHealth & Climate & PubHealth & PubHealth & PubHealth \\
 \midrule
-RAG (BM25) & 0.461 & 0.509 & 0.527 & 0.411 \\
-RAG (Dense) & 0.488 & 0.515 & \textbf{0.564} & 0.436 \\
-SC & \textbf{0.578} & 0.499 & (0.457) & \textbf{0.494} \\
-AEV-MARS, before gate & 0.530 & \textbf{0.561} & \textbf{0.564} & 0.480 \\
-AEV-MARS, gated & 0.442 & 0.475 & 0.491 & 0.399 \\
+RAG (BM25) & 0.461 & 0.509 & 0.527 & 0.411 & 0.490 \\
+RAG (Dense) & 0.488 & 0.515 & \textbf{0.564} & 0.436 & \textbf{0.535} \\
+SC & \textbf{0.578} & 0.499 & (0.457) & \textbf{0.494} & \textbf{0.535} \\
+AEV-MARS, before gate & 0.530 & \textbf{0.561} & \textbf{0.564} & 0.480 & 0.531 \\
+AEV-MARS, gated & 0.442 & 0.475 & 0.491 & 0.399 & 0.507 \\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{\columnwidth}{\footnotesize SC with Mistral-7B is affected by an output-format defect and is not interpreted. Claims: 300, 300, 200, and the same 200.}
-% src: confirm.summary.*.f1, confirm.aev_mars_final_f1; journal_numbers.json {climate,model3}.summary.*.f1, .aev_gated_f1; model2_analysis.json report.summary.*.f1; AEV_MARS_Results_model2/main_results.csv aev_mars 0.4906
+\parbox{\columnwidth}{\footnotesize SC with Mistral-7B is affected by an output-format defect and is not interpreted. Claims: 300, 300, 200, and the same 200 twice.}
+% src: confirm.summary.*.f1, confirm.aev_mars_final_f1; journal_numbers.json {climate,model3,model4}.summary.*.f1, .aev_gated_f1; model2_analysis.json report.summary.*.f1; AEV_MARS_Results_model2/main_results.csv aev_mars 0.4906
 \end{table}
 
-Accuracy did not single out any method. On Climate-FEVER, AEV-MARS before the gate was not significantly different from any baseline (all Holm $p \ge 0.52$). With Qwen2.5-14B it beat RAG (BM25) ($\Delta$F1 $= +0.069$, CI [0.005, 0.133], Holm $p = 0.032$) and matched SC. The gate lowered AEV-MARS F1 in all four runs, by 0.073 to 0.088.
-% src: journal_numbers.json climate.F1 (p_holm 1.0, 1.0, 0.525), model3.F1.rag_bm25; gate cost: 0.530-0.442=0.088, 0.561-0.475=0.086, 0.564-0.491=0.073, 0.480-0.399=0.081
+Accuracy did not single out any method. On Climate-FEVER, AEV-MARS before the gate was not significantly different from any baseline (all Holm $p \ge 0.52$). With Qwen2.5-14B it beat RAG (BM25) ($\Delta$F1 $= +0.069$, CI [0.005, 0.133], Holm $p = 0.032$) and matched SC. With Qwen2.5-32B no comparison was significant (all Holm $p \ge 0.55$). The gate lowered AEV-MARS F1 in all five runs, by 0.073 to 0.088 in the first four and by 0.024 with Qwen2.5-32B, where it blocked only 9 of 200 answers.
+% src: journal_numbers.json climate.F1 (p_holm 1.0, 1.0, 0.525), model3.F1.rag_bm25; model4.F1 (p_holm 0.555, 1.0, 0.555); gate cost: 0.530-0.442=0.088, 0.561-0.475=0.086, 0.564-0.491=0.073, 0.480-0.399=0.081, 0.531-0.507=0.024; AEV-MARS abstain_reason ungrounded 9/200 (model4)
 
 \textbf{The Qwen2.5-14B run} answered NEI far more often than the gold labels warrant. The baselines answered NEI on 117 to 135 of the 200 claims and AEV-MARS on 126, while only 44 claims are NEI. This leaves 289 SUPPORT or REFUTE answers, of which only 49 are wrong, and explains the wide H3a interval. During this run, 26 prompt batches ran out of GPU memory and were split, which changes batch composition and can change a few outputs. No answers were lost, and we kept the run, as written down before its results were seen.
 % src: journal_numbers.json model3.nei_answers, true_labels; recomputed 289 answers, 49 wrong (CHANGE_LOG_v2.md 24 Nov); Kaggle log "Out-of-memory splits this session: 26"; PREREGISTRATION_confirm.md 24 Nov
 
-\textbf{The Mistral-7B run} exposed an output-format defect in our sentence filter. Mistral wrote SC answers as a single line that opens with ``Verdict:'' and continues with the reasoning. The filter discards lines that open with a verdict, so only 55 of 200 SC claims kept a checkable sentence, against 189 to 193 for the other methods, and the verdict parser misread 51 of the 193 saved SC chains. We fixed a repair in writing before applying it: the reasoning that follows ``Verdict: X.'' on the same line is kept. The repair changes none of the 6{,}642 saved Qwen answers. On the repaired SC sentences, AEV-MARS was left with no sentence in 10.9\% of answers against 53.4\% for SC (CI of the difference [$-0.532$, $-0.327$]), or 50.4\% when the saved chain's own label is used. Only one of the three SC chains was saved per claim, so the SC vote and its F1 cannot be repaired. Against the RAG baselines, which the defect did not affect, the lower no-sentence-left rate of AEV-MARS did not replicate (10.9\% against 10.0\% for RAG (Dense), CI of the difference [$-0.055$, $0.073$]). The same was true with Qwen2.5-14B (RAG (Dense) CI [$-0.117$, $0.065$]), while on Climate-FEVER AEV-MARS was lower than RAG (BM25) but not RAG (Dense).
+\textbf{The Qwen2.5-32B run} also answered NEI more often than the gold labels warrant, though less than the 14B model: the RAG baselines on 110 and 97 of the 200 claims, SC on 37, and AEV-MARS on 103. Its AEV-MARS explanations were well grounded, so the gate blocked only 9 answers, and every AEV-MARS answer kept at least one supported sentence after pruning. The run finished in one session with no out-of-memory splits.
+% src: journal_numbers.json model4.nei_answers, true_labels (NEI 44), summary.aev_mars.none_kept 0.0; AEV_MARS_Results_model4/final_metrics.json aev_mars grounding 0.9886, abstain 0.045; Kaggle log "Out-of-memory splits this session: 0"; PREREGISTRATION_confirm.md 27 Nov
+
+\textbf{The Mistral-7B run} exposed an output-format defect in our sentence filter. Mistral wrote SC answers as a single line that opens with ``Verdict:'' and continues with the reasoning. The filter discards lines that open with a verdict, so only 55 of 200 SC claims kept a checkable sentence, against 189 to 193 for the other methods, and the verdict parser misread 51 of the 193 saved SC chains. We fixed a repair in writing before applying it: the reasoning that follows ``Verdict: X.'' on the same line is kept. The repair changes none of the 6{,}642 saved Qwen answers. On the repaired SC sentences, AEV-MARS was left with no sentence in 10.9\% of answers against 53.4\% for SC (CI of the difference [$-0.532$, $-0.327$]), or 50.4\% when the saved chain's own label is used. Only one of the three SC chains was saved per claim, so the SC vote and its F1 cannot be repaired. Against the RAG baselines, which the defect did not affect, the lower no-sentence-left rate of AEV-MARS did not replicate (10.9\% against 10.0\% for RAG (Dense), CI of the difference [$-0.055$, $0.073$]). The same was true with Qwen2.5-14B (RAG (Dense) CI [$-0.117$, $0.065$]) and Qwen2.5-32B (no RAG (Dense) answer was left empty either), while on Climate-FEVER AEV-MARS was lower than RAG (BM25) but not RAG (Dense).
 % src: AEV_MARS_Results_model2/pubhealth_final.json counts (CHANGE_LOG_v2.md 18 Nov); repair check on 6,642 Qwen answers (CHANGE_LOG_v2.md 23 Nov); stronger_checker.json mistral_sc_repaired; model2_analysis.json report.H2_secondary.rag_dense; journal_numbers.json model3.H2.rag_dense, climate.H2
 
 \subsection{Does grounding predict correctness? (post hoc)}
@@ -357,11 +362,11 @@ SciFact, v3 & 603 & 0.537 & 0.545 & 0.555 & 0.635 (192) & 0.689 \\
 \includegraphics[width=\columnwidth]{fig_auroc.pdf}
 \caption{Grounding AUROC for predicting a correct verdict, with 95\% intervals over claims. The dashed line marks no signal (0.5) and the dotted line the limit fixed for H3a and H3S-a (0.65). Unseen claims are at the top; v3 claims are exploratory.}
 \label{fig:auroc}
-% src: drawn by paper/build_access_docx.py from journal_numbers.json (stronger.*, model3.H3, climate.H3) and paper_numbers.json h3
+% src: drawn by paper/build_access_docx.py from journal_numbers.json (stronger.*, model3.H3, model4.H3, climate.H3) and paper_numbers.json h3
 \end{figure}
 
-\textbf{Pooling does not hide a method-level signal.} Table~\ref{tab:permethod} splits the unseen PubHealth answers by method. No method's gate AUROC had a lower bound above 0.5. For RAG (Dense), the large NLI model's grounding score ranked wrong answers above correct ones (0.343, CI [0.248, 0.449]), and the gate leaned the same way (0.411). This suggests that the method often restated passages accurately and still reached the wrong verdict. The 14B run pointed the same way, with gate AUROCs of 0.361 for RAG (BM25) and 0.276 for RAG (Dense), on only 65 and 67 answers.
-% src: review_checks.json auroc.confirm.*; stronger_checker.json sets.confirm.auroc_s1_mean/auroc_s2_mean.per_method; journal_numbers.json model3.H3_per_method
+\textbf{Pooling does not hide a method-level signal.} Table~\ref{tab:permethod} splits the unseen PubHealth answers by method. No method's gate AUROC had a lower bound above 0.5. For RAG (Dense), the large NLI model's grounding score ranked wrong answers above correct ones (0.343, CI [0.248, 0.449]), and the gate leaned the same way (0.411). This suggests that the method often restated passages accurately and still reached the wrong verdict. The 14B run pointed the same way, with gate AUROCs of 0.361 for RAG (BM25) and 0.276 for RAG (Dense), on only 65 and 67 answers, and so did the 32B run (0.380 and 0.402, on 90 and 103 answers).
+% src: review_checks.json auroc.confirm.*; stronger_checker.json sets.confirm.auroc_s1_mean/auroc_s2_mean.per_method; journal_numbers.json model3.H3_per_method, model4.H3_per_method
 
 \begin{table}[t]
 \caption{Grounding and Confidence AUROC by Method, Unseen PubHealth Claims (Qwen2.5-7B)}
@@ -390,8 +395,8 @@ Pooled & 0.502 & 0.422 & 0.589 & 0.559 \\
 % src: review_checks.json auroc.confirm.<method>.{n, acc, gate, conf}; stronger_checker.json sets.confirm.auroc_s1_mean/auroc_s2_mean.per_method
 \end{table}
 
-\textbf{The method's own confidence was the better signal for AEV-MARS.} Its AUROC was 0.634 against 0.487 for grounding (grounding minus confidence, CI [$-0.273$, $-0.028$]). Keeping the 60\% of answers it was most confident about gave 84\% accuracy, against 75\% when ranking by grounding (Fig.~\ref{fig:rc}). AEV-MARS confidence also reached 0.649 with Mistral-7B and 0.612 on the unseen Climate-FEVER claims. Pooled over methods, confidence was a weaker signal on the unseen PubHealth claims (0.559) and varied by method.
-% src: grounding_signal_confirm.json confirm.aev_mars (auroc.conf, auroc.g_mean, g_mean_minus_conf_ci, sel_acc_60); review_checks.json auroc.model2.aev_mars.conf 0.649; journal_numbers.json climate.H3_per_method.aev_mars.auroc_conf 0.612; auroc.confirm.pooled.conf 0.559
+\textbf{The method's own confidence was the better signal for AEV-MARS.} Its AUROC was 0.634 against 0.487 for grounding (grounding minus confidence, CI [$-0.273$, $-0.028$]). Keeping the 60\% of answers it was most confident about gave 84\% accuracy, against 75\% when ranking by grounding (Fig.~\ref{fig:rc}). AEV-MARS confidence also reached 0.649 with Mistral-7B and 0.612 on the unseen Climate-FEVER claims, but not with the larger models: it tied grounding with Qwen2.5-14B (0.595 each) and fell below it with Qwen2.5-32B (0.368 against 0.482, CI of the difference [$-0.063$, $0.315$]). Pooled over methods, confidence was a weaker signal on the unseen PubHealth claims (0.559) and varied by method.
+% src: grounding_signal_confirm.json confirm.aev_mars (auroc.conf, auroc.g_mean, g_mean_minus_conf_ci, sel_acc_60); review_checks.json auroc.model2.aev_mars.conf 0.649; journal_numbers.json climate.H3_per_method.aev_mars.auroc_conf 0.612; model3/model4.H3_per_method.aev_mars (auroc_conf, auroc_g_mean, g_mean_minus_conf_ci); auroc.confirm.pooled.conf 0.559
 
 \begin{figure}[t]
 \centering
@@ -591,7 +596,7 @@ In the supplementary explanation ratings, the two annotators judged that 26 and 
 
 \textbf{When grounding carries a signal.} The signal was clearest on Climate-FEVER, where the evidence is single sentences and many claims are labelled NEI. There, most wrong answers were verdicts given to claims labelled NEI, and a plausible reason for the signal is that a checker can notice when no sentence supports such a verdict. MiniCheck, trained for grounding, also carried a modest signal on PubHealth. Our negative result is therefore about small NLI gates on health claims, and a team that uses a dedicated checker on a dataset like Climate-FEVER should measure the trade-off on its own data before choosing.
 
-\textbf{Practical advice.} A system that must show only supported explanations can prune them at no cost in accuracy, and should say so when nothing supported remains instead of falling back to an unsupported sentence. Pruning may have a cost of its own: in supplementary ratings, annotators judged that about 30\% of pruned explanations had lost a sentence needed to follow the reasoning, so an interface could mark unsupported sentences instead of deleting them. When abstention is needed, the method's own confidence was the better ranking signal for AEV-MARS (AUROC 0.634 against 0.487). Blocking on grounding cost 0.073 to 0.088 Macro F1 in the four runs on unseen claims.
+\textbf{Practical advice.} A system that must show only supported explanations can prune them at no cost in accuracy, and should say so when nothing supported remains instead of falling back to an unsupported sentence. Pruning may have a cost of its own: in supplementary ratings, annotators judged that about 30\% of pruned explanations had lost a sentence needed to follow the reasoning, so an interface could mark unsupported sentences instead of deleting them. When abstention is needed, the method's own confidence was the better ranking signal for AEV-MARS on the first unseen set (AUROC 0.634 against 0.487) and pointed the same way in the other 7B runs, but not with the 14B and 32B models, so it too should be checked on the target model. Blocking on grounding cost 0.024 to 0.088 Macro F1 in the five runs on unseen claims.
 % src: grounding_signal_confirm.json confirm.aev_mars.auroc; gate cost from Table tab:replicf1
 
 \textbf{What AEV-MARS adds.} Its explanations survived pruning more often than those of SC in every run (Table~\ref{tab:replic}; for Mistral-7B after the repair). SC was more accurate on the first PubHealth set, statistically indistinguishable elsewhere, and carried more unsupported text. Against the RAG baselines, which share its prompt, the advantage was smaller and not consistent. AEV-MARS often answers NEI to REFUTE claims. Its critic disagreed with 84\% to 91\% of verdicts on the four 300-claim sets, and removing it changed Macro F1 by less than 0.001 (Table~\ref{tab:ablation}), so the critic needs a redesign.
@@ -600,7 +605,7 @@ In the supplementary explanation ratings, the two annotators judged that 26 and 
 \section{Limitations}
 \label{sec:limits}
 \begin{itemize}
-\item \textbf{Model scale.} We tested three open models of 7B and 14B parameters, all in 4-bit form. The 14B model abstained on most claims, which left few wrong answers and a wide H3a interval, and 26 of its prompt batches were split after running out of memory. Larger or proprietary models may tie grounding and correctness more closely.
+\item \textbf{Model scale.} We tested four open models of 7B to 32B parameters, all in 4-bit form, and no proprietary model. The 14B model abstained on most claims, which left few wrong answers and a wide H3a interval, and 26 of its prompt batches were split after running out of memory. The 32B model was a pre-quantized copy split across two GPUs. Larger or proprietary models may tie grounding and correctness more closely.
 \item \textbf{Automatic judges.} Hallucination is measured by NLI models that agree only weakly with humans, and the human-judged drop was about a third of the NLI-judged one, so NLI-judged effect sizes overstate the benefit.
 \item \textbf{Human check.} The main human evidence rests on one non-author annotator, whose agreement with the author was slight. The other non-author's labels and all explanation ratings rest on the annotators' own statements that they worked alone and without AI, and the explanation ratings agree unusually closely, so we report them as supplementary. One annotator is an author and became stricter in a second session. Ten explanations per method allow no firm comparison between methods.
 \item \textbf{Study stages and plans.} The v3 numbers are exploratory. H3 was added after the first confirmation results were known, although it was fixed before it was run and then tested prospectively in three further runs. Our plans are dated files released with the code, not entries in a public registry.
@@ -613,7 +618,7 @@ In the supplementary explanation ratings, the two annotators judged that 26 and 
 
 \section{Conclusion}
 \label{sec:conclusion}
-We asked whether a small NLI gate's judgement that an explanation is grounded tells us that the verdict is correct. Across four runs on 800 unseen claims with three LLMs, it did so weakly at best (AUROC 0.452 to 0.562). On health claims, most answers the gate would block were correct, so blocking discarded correct verdicts and cost 0.073 to 0.088 Macro F1. On climate claims the gate carried a weak signal, and a checker trained for grounding did somewhat better than the small gate. Pruning unsupported sentences instead lowered NLI-judged hallucination for every method in every run, the two stronger checkers confirmed the drop on the outputs we rescored, and an independent human annotator confirmed a smaller drop. We recommend pruning explanations with grounding checks, reporting when nothing supported remains, and basing abstention on the method's own confidence or on a checker validated for the target data.
+We asked whether a small NLI gate's judgement that an explanation is grounded tells us that the verdict is correct. Across five runs on 800 unseen claims with four LLMs of 7B to 32B parameters, it did so weakly at best (AUROC 0.452 to 0.562). On health claims, most answers the gate would block were correct, so blocking discarded correct verdicts and cost up to 0.088 Macro F1. On climate claims the gate carried a weak signal, and a checker trained for grounding did somewhat better than the small gate. Pruning unsupported sentences instead lowered NLI-judged hallucination for every method in every run, the two stronger checkers confirmed the drop on the outputs we rescored, and an independent human annotator confirmed a smaller drop. We recommend pruning explanations with grounding checks, reporting when nothing supported remains, and basing abstention on a signal validated for the target model and data, such as the method's own confidence or a dedicated checker.
 
 \section*{Data and Code Availability}
 The code, saved outputs and analysis plans are available at \texttt{https://github.com/rjn-rahul/aev-mars} under the MIT License. The release contains the notebooks, saved predictions, the dated analysis plans, the analysis scripts that recompute every number in this paper, the annotation sheets with all three annotators' labels, and a dated change log.
