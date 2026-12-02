@@ -1099,3 +1099,20 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
 - **Builds:** Fig. 2 has a Gemini-H row. The docx and PDF are rebuilt (11 pages, no build warnings).
 - **Release:** 124 files, with no name left in. `upload_to_github_gemini/` holds the changed and new files for GitHub.
 - **Cost note (for the record):** run 1 was charged about $7.95 of Kaggle's free AI credit. The scoring session made 0 calls.
+- **Gemini session 4 (2 Dec 2026): run finished.** Resumed at claim 176/200, made 169 API calls, 1,638 replies in total, all gemini-3.5-flash-lite, 0 empty, 2 longer than the open-model limit (session 2). From the Kaggle log: H1 confirmed for all four methods (BM25 -0.054, Dense -0.065, SC -0.241, AEV-MARS -0.083); H2 vs SC -0.542 [-0.622, -0.454] confirmed; H3a 0.495 [0.436, 0.554] confirmed; H3b 0.762 (n=105) [0.679, 0.844] confirmed. SC again has the best F1 (0.581 vs AEV-MARS 0.503 before the gate, Holm p 0.004). The gate blocked 5 answers. To be rechecked from the files with `AEV_MARS_journal_numbers.py`.
+- **Gemini Flash-Lite numbers recomputed (2 Dec 2026):** `AEV_MARS_journal_numbers.py` now includes model5 (backups `old_drafts/journal_numbers_before_model5.json`, `old_drafts/AEV_MARS_journal_numbers_before_model5.py`). Recomputed from the files, the numbers match the Kaggle log; earlier keys unchanged. Same 200 claims and gold labels as the 32B and Gemini-H runs. Not yet in the paper.
+
+## Gemini 3.5 Flash-Lite added to the paper (2 Dec 2026)
+- **Paper** (`paper/aev_mars_ieee.tex`; backup `old_drafts/aev_mars_ieee_before_flashlite.tex`; edits by scratchpad `add_flashlite.py`): now 7 runs and 6 LLMs (4 open, 2 proprietary).
+  - **Ranges unchanged:** H1 −3.6 to −41.3 points (now 28 intervals), AUROC 0.452–0.568, blocked accuracy 69.1–85.9%, AEV-MARS none-left 0–11.4%. SC none-left range now 37.8–55.9%. Gate cost now 0.002–0.088.
+  - **Tables:** Table IV has a Gemini-FL row, Table V a Gemini-FL column.
+  - **Text:**
+    - Pipeline note (free tier, minimal thinking, four sessions, 2 of 1,638 replies over the open-model limit).
+    - New run paragraph.
+    - SC beat AEV-MARS significantly with Flash-Lite, stated in the introduction, results and discussion.
+    - Per-method AUROC (0.474/0.594).
+    - Confidence vs grounding 0.614 vs 0.483.
+    - Limitations: Flash-Lite gave the lowest AUROC and ran with minimal rather than no thinking.
+  - **Abstract:** 249 words.
+- **Builds:** Fig. 2 has a Gemini-FL row (backup `old_drafts/build_access_docx_before_flashlite.py`). The docx and PDF are rebuilt with no warnings, now **12 pages** (was 11); the planned writing pass should bring it back.
+- **Release:** 137 files with no name or API key left in; the numbers reproduce from `release/` ("problems: none"). GitHub was also missing the Gemini 4 Hydrogen files, so `upload_to_github_dec2/` holds all 34 changed and new files for both runs.

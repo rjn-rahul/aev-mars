@@ -14,6 +14,7 @@ Entailment Gate Predicts Correctness in LLM Fact Verification* (submitted to IEE
 | `AEV_MARS_Results_climate/` | 300 unseen Climate-FEVER claims (Qwen2.5-7B) |
 | `AEV_MARS_Results_model4/` | The same 200 claims (Qwen2.5-32B, pre-quantized NF4, split across two T4s) |
 | `AEV_MARS_Results_model7/` | The same 200 claims (Gemini 4 Hydrogen through Kaggle Benchmarks, reasoning off); `llm_cache.jsonl` holds all 1,606 replies |
+| `AEV_MARS_Results_model5/` | The same 200 claims (Gemini 3.5 Flash-Lite through the Gemini API free tier, minimal thinking, four daily sessions); `llm_cache.jsonl` holds all 1,638 replies |
 | `PREREGISTRATION_confirm.md` | Dated analysis plans, written before each test was run |
 | `CHANGE_LOG_v2.md` | Dated log of every change and result |
 | `AEV_MARS_human_audit/` | First-round human check: blind sheet, key, and the labels of Annotator 1 (an author) |
