@@ -121,10 +121,10 @@ def draw_figures():
 
     rows = [("PubHealth, Qwen-7B*", three("confirm")), ("Climate-FEVER, Qwen-7B*", gate_only("climate")),
             ("PubHealth, Mistral-7B*", three("model2")), ("PubHealth, Qwen-14B*", gate_only("model3")),
-            ("PubHealth, Qwen-32B*", gate_only("model4")),
+            ("PubHealth, Qwen-32B*", gate_only("model4")), ("PubHealth, Gemini-H*", gate_only("model7")),
             ("PubHealth, v3", three("pubhealth")), ("Climate-FEVER, v3", three("climate_fever")), ("SciFact, v3", three("scifact"))]
     styles = {"Small gate": ("o", "black", -0.22), "Large NLI": ("s", "#1f4e79", 0.0), "MiniCheck": ("^", "#c55a11", 0.22)}
-    fig, ax = plt.subplots(figsize=(COL_W, 3.6))
+    fig, ax = plt.subplots(figsize=(COL_W, 3.9))
     for k, (name, vals) in enumerate(rows):
         y = len(rows) - 1 - k
         for checker, v in vals.items():
@@ -133,7 +133,7 @@ def draw_figures():
                         markersize=3.5, elinewidth=0.9, capsize=1.5, label=checker if k == 0 else None)
     ax.axvline(0.5, linestyle="--", color="grey", linewidth=0.8)
     ax.axvline(0.65, linestyle=":", color="grey", linewidth=1.0)
-    ax.axhline(len(rows) - 5.5, color="lightgrey", linewidth=0.6)
+    ax.axhline(len(rows) - 6.5, color="lightgrey", linewidth=0.6)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=7.5)
     ax.set_xlim(0.28, 0.72)

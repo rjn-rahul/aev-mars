@@ -190,3 +190,76 @@ The decision was taken after the results were seen, and the paper says so.
   - The run is not repeated or changed because of its results. If it cannot finish (for example memory errors or running out of quota), that is reported and no partial result is used for the tests.
 
 **27 November 2026 (night): 32B loading fix. No claim had been run.** Session 1 stopped while loading the model ("Some modules are dispatched on the CPU"): the 8 / 12 GiB caps given to `device_map="auto"` were too small for its size estimate. The caps are replaced by a fixed split: embeddings and layers 0-23 on GPU 0, layers 24-63, final norm and output layer on GPU 1 (`LLM_LAYERS_GPU0 = 24`). This changes placement only. The weights, settings, claims and tests are as planned.
+
+**29 November 2026: a proprietary-model run with Gemini (free tier), fixed before running.** Reason: every run so far uses open models, and reviewers will ask about proprietary ones. No Gemini output exists yet.
+- **Model:** `gemini-3.5-flash-lite`, Google's stable "lite" model. It was chosen because only it and `gemini-3.1-flash-lite` have a usable free limit on the user's account: 15 requests a minute and 500 a day, seen in AI Studio on 29 Nov 2026. The stronger free models allow 20 a day, which is about 85 days for this run. Its size is not published. The paper calls it a lightweight proprietary model, not a frontier model.
+- **Every reply records its `modelVersion`.** If Google changes the model mid-run, the run stops and this is reported.
+- **Settings that cannot match the open-model runs, fixed now:**
+  - **Thinking:** set to "minimal", the lowest this model allows. It cannot be turned off. The open models had no thinking step.
+  - **Greedy calls** (temperature 0.1 or less in the pipeline): temperature 0.
+  - **SC's sampled calls** (0.7): temperature 0.7, top-p 0.8 and top-k 20, which are Qwen's sampling settings.
+  - **Seed:** a fixed per-call seed is sent. Google treats it as best effort.
+  - **Output limit:** each call's token limit is raised by 1,024 so thinking tokens cannot cut the answer short. Visible answers are not truncated. The number of answers longer than the open-model limit is reported.
+  - **Safety filters:** off (BLOCK_NONE). Any empty or blocked reply is counted and reported.
+  - **No other differences:** Gemini gets no system prompt. Prompts, retrieval, scorer, gate, evaluator, thresholds and chunks are unchanged.
+- **Saving:** every API reply is saved as it arrives (`llm_cache.jsonl`). A session that stops at the daily limit loses nothing, and the next session replays saved replies instead of asking again. The cache is released.
+- **Claims and methods:** the same 200 PubHealth claims as the Mistral, 14B and 32B runs (seed 44 draw), and the same four methods.
+- **Notebook:** `AEV_MARS_Kaggle_model5.ipynb`, built by `make_kaggle_model5_notebook.py` from the 32B notebook. Only the LLM calls, settings and labels change.
+- **Tests:** H1, H2, H3a and H3b, and secondary F1, exactly as in the 23 November entries.
+- **Data use:** Google's free tier may use prompts to improve its products. The prompts are public dataset claims and evidence, and the paper states this.
+- **Stop rule:** if the run cannot finish within 10 days of its first session (quota, model change or repeated errors), it is reported as not completed, and no partial result is used for the tests.
+- **Reporting:** whatever it shows, as a sixth run, not pooled with the others.
+
+**29 November 2026 (later): a large proprietary-API model, DeepSeek-V4-Pro with thinking off, fixed before running.** Reason: Gemini 3.5 Flash-Lite is a lightweight model, and reviewers will ask about large ones. The user chose DeepSeek-V4-Pro (paid, about $1.5 to $3) over an OpenAI model because its thinking can be fully turned off, which matches the open-model runs. No DeepSeek output exists yet. The Gemini run continues unchanged.
+- **Model:** `deepseek-v4-pro` (model version DeepSeek-V4-Pro-0813 per DeepSeek's docs, 29 Nov 2026), through DeepSeek's chat-completions API.
+- **Settings:**
+  - **Thinking:** disabled (`"thinking": {"type": "disabled"}`).
+  - **Greedy calls** (temperature 0.1 or less in the pipeline): temperature 0.
+  - **SC's sampled calls:** temperature 0.7 and top-p 0.8. DeepSeek has no top-k and no seed, so SC's samples cannot be reproduced exactly; every reply is saved instead.
+  - **Output limit:** `max_tokens` equals the open models' limit, so there is no extra allowance.
+  - **No system prompt.**
+  - **Recorded for every reply:** the response's `model` and `system_fingerprint`. If `model` changes, the run stops. The number of distinct fingerprints is reported.
+- **Saving and cost guard:**
+  - Every reply is saved as it arrives (`llm_cache.jsonl`), as in the Gemini run.
+  - The run stops safely if the balance runs out (402) or if its estimated cost at peak prices passes $8.
+- **Claims, methods and tests:** the same 200 PubHealth claims (seed 44 draw) and the same four methods. H1, H2, H3a, H3b and secondary F1 exactly as in the 23 November entries.
+- **Notebook:** `AEV_MARS_Kaggle_model6.ipynb`, built by `make_kaggle_model6_notebook.py` from the 32B notebook. Only the LLM calls, settings and labels change.
+- **Data use:** prompts are public dataset text sent to DeepSeek's servers. The paper states this.
+- **Stop rule and reporting:** as for the Gemini run (10 days, no partial results). Reported as a separate run whatever it shows.
+
+**29 November 2026 (later still): the DeepSeek-V4-Pro run is withdrawn before running.** The user decided not to buy the prepaid credit it needs. No DeepSeek request was sent and no output exists. The notebook and its builder are kept in `old_drafts/withdrawn_deepseek/`. The Gemini run continues as planned.
+
+**1 December 2026: a frontier proprietary model, Gemini 4 Hydrogen through Kaggle Benchmarks, fixed before running.** Reason: the Gemini 3.5 Flash-Lite run is a lightweight model. A probe (`kbench_probe.ipynb`, 12 test prompts with no study data, $0.02) showed that the user's free Kaggle Benchmarks credit ($10 a day) reaches current frontier models, and that `reasoning="none"`, `temperature` and `seed` are accepted. The user chose Gemini 4 Hydrogen: the newest generation, it accepted thinking off, and it costs about $4-5 for the run. No study claim has been sent to it.
+- **Model and access:** `google/gemini-4-hydrogen` through `kaggle_benchmarks` (v0.6.3) in a Kaggle notebook. Kaggle Benchmarks does not report a model version string. The paper names the model id, the access route and the run date.
+- **Settings:**
+  - `reasoning="none"`. If any reply returns a reasoning trace, it is counted and reported.
+  - **Greedy calls:** temperature 0.
+  - **SC's sampled calls:** temperature 0.7 and top-p 0.8 (through `extra_api_params`). Top-k cannot be set.
+  - **Seed:** a fixed per-call seed on every call.
+  - **Output limit:** set through `extra_api_params`. Before the run, the notebook checks which parameter name works. If none does, the run goes ahead without a limit and the number of long answers is reported. The same applies to top-p.
+  - **No system prompt.**
+- **Saving and cost:**
+  - Every reply is saved as it arrives (`llm_cache.jsonl`).
+  - A quota or credit error stops the session safely. The next day's session resumes from the cache.
+  - An estimated-cost guard stops at $9 per session.
+- **Claims, methods and tests:** the same 200 PubHealth claims (seed 44 draw) and the same four methods. H1, H2, H3a, H3b and secondary F1 exactly as in the 23 November entries.
+- **Notebook:** `AEV_MARS_Kaggle_model7.ipynb`, built by `make_kaggle_model7_notebook.py` from the 32B notebook. Only the LLM calls, settings and labels change.
+- **Relation to the other API runs:** the Flash-Lite run continues to completion as planned. The DeepSeek run stays withdrawn.
+- **Stop rule and reporting:** as for the Flash-Lite run. Reported as a separate run whatever it shows.
+
+### Correction, 1 Dec 2026 (Gemini 4 Hydrogen run): output limit and empty replies
+**Why:** the first full attempt returned empty replies ("message=None") whenever the limit was tight. Hydrogen uses hidden tokens even with reasoning set to none, so a limit equal to the open models' cap leaves nothing for visible text. The startup check had also wrongly accepted `max_tokens`, because an empty reply counted as "short". The attempt was cancelled, and its saved replies are discarded and not used.
+**Change, made before any study result was seen:**
+- The output limit becomes the open-model cap + 1024. This is the same headroom as the Flash-Lite plan.
+- The startup check needs non-empty text.
+- An empty reply is asked again up to 2 more times, with seed + 1 and seed + 2, and is never stored as an answer.
+- The run stops itself if more than 10% of calls (at least 10) come back empty.
+- Replies longer than the open-model cap are counted and reported, as already planned. Everything else is unchanged.
+
+### Procedure note, 2 Dec 2026 (Gemini 4 Hydrogen): calls and scoring in separate sessions
+**Why:** Kaggle Benchmarks has no GPU. In run 1, the calls took about 2 h, but scoring on CPU took 8 h or more and came close to Kaggle's 12-hour limit.
+**Change (procedure only; the prompts, settings, claims, tests and thresholds are unchanged):**
+- **Calls session (Benchmarks):** stops after the calls and saves the replies as output.
+- **Scoring session (normal Kaggle GPU notebook):** the same notebook replays the saved replies. It cannot call the model, and it stops if a reply is missing.
+- **Cost guard:** the text-length estimate is multiplied by 3.5. Run 1 was charged about $7.95 against an estimate of $2.33.
+- **If run 1 completes:** its results are used, and this procedure is not needed.

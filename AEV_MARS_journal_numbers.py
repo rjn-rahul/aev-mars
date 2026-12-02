@@ -1,4 +1,4 @@
-"""Recomputes the 14B, Climate-FEVER and 32B confirmation numbers used in the journal paper from the saved rows, with the
+"""Recomputes the 14B, Climate-FEVER, 32B and Gemini 4 Hydrogen confirmation numbers used in the journal paper from the saved rows, with the
 notebooks' own test functions (copied from cell 31 of AEV_MARS_Kaggle_climate.ipynb, unchanged), and checks them
 against what the notebooks saved. Also collects every new number the journal paper cites into journal_numbers.json.
 Usage: python AEV_MARS_journal_numbers.py      (no GPU)"""
@@ -21,7 +21,7 @@ def close(a, b, tol=1e-6):
 
 
 for tag, folder, ds in (("model3", "AEV_MARS_Results_model3", "pubhealth"), ("climate", "AEV_MARS_Results_climate", "climate_fever"),
-                        ("model4", "AEV_MARS_Results_model4", "pubhealth")):
+                        ("model4", "AEV_MARS_Results_model4", "pubhealth"), ("model7", "AEV_MARS_Results_model7", "pubhealth")):
     an = L(f"{folder}/{tag}_analysis.json")
     rows, saved = an["rows"], an["report"]
     final = L(f"{folder}/{ds}_final.json")
@@ -92,7 +92,7 @@ OUT["pruning_quality"] = {s: {m: {k: v[k] for k in ("answers", "sentences_per_an
                               for m, v in d.items()} for s, d in rc["quality"].items()}
 json.dump(OUT, open("journal_numbers.json", "w", encoding="utf-8"), indent=1)
 print("problems:", problems or "none")
-for tag in ("model3", "climate", "model4"):
+for tag in ("model3", "climate", "model4", "model7"):
     r = OUT[tag]
     print(f"\n== {tag} (n={r['n']}, labels {r['true_labels']}, NEI answers {r['nei_answers']})")
     for m, s in r["summary"].items():

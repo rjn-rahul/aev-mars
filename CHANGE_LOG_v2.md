@@ -1011,3 +1011,91 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
   - **F1:** no significant difference between AEV-MARS and any baseline. SC has the highest accuracy (0.600).
   - **Note:** Dense grounding AUROC 0.402, CI of the difference [-0.41, -0.018], so grounding is inversely related to correctness for that method.
   - These are from the log only. The result files still have to be downloaded and checked, including that the claims are the same 200 as the 14B run.
+- **32B result files checked and added to the paper (28 Nov 2026):**
+  - **Files:** `AEV_MARS_Results_model4/` has the same 200 claims, in the same order and with the same gold labels, as the Mistral and 14B runs. 200 answers per method, none empty.
+  - **Numbers:** `AEV_MARS_journal_numbers.py` now also recomputes model4. "problems: none", and the earlier runs' numbers are unchanged.
+  - **Correction to what I told the user from the log:** the RAG (Dense) interval [-0.41, -0.018] is grounding AUROC *minus confidence* AUROC, not grounding against 0.5. Grounding at 0.402 is below 0.5 as a point estimate only.
+  - **Paper (`paper/aev_mars_ieee.tex`; backup `old_drafts/aev_mars_ieee_before_32B.tex`):**
+    - five runs and four LLMs throughout; H1 range now 11.6 to 41.3 points, 20 intervals
+    - Table IV row and Table V column for Qwen-32B; Fig. 2 row (builder)
+    - gate cost 0.024 with 32B, which blocked only 9 answers; 32B paragraph on NEI answers
+    - per-method AUROCs 0.380 / 0.402
+    - AEV-MARS confidence did not beat grounding with 14B (tie) or 32B (0.368 vs 0.482), so the discussion and conclusion no longer recommend confidence without checking it on the target model
+    - limitations updated; abstract 247 words
+  - **Build:** Word file rebuilt, PDF 11 pages.
+  - **Release:** 111 files. All scripts reproduce from the release copy. The annotator xlsx files differ from GitHub only by save time; their values are identical.
+- **Gemini run prepared (29 Nov 2026):**
+  - **Plan:** entry written first in `PREREGISTRATION_confirm.md` (29 Nov). Model `gemini-3.5-flash-lite`, free tier (15 RPM, 500 RPD on the user's AI Studio). The stronger free models allow only 20 a day.
+  - **Notebook:** `AEV_MARS_Kaggle_model5.ipynb`, built by `make_kaggle_model5_notebook.py` from the 32B notebook. Cells changed: 0, 3, 10, 11, 21, 30-33.
+  - **API calls:** REST `generateContent` with thinking "minimal", temperature 0 for greedy calls, 0.7 / top-p 0.8 / top-k 20 for SC, a per-call seed, output limit +1,024, safety filters off.
+  - **Reply cache:** `llm_cache.jsonl`, appended per call and merged from earlier sessions. Stops safely at the daily limit or after 490 calls per session. Records `modelVersion` and stops if it changes.
+  - **Offline test** (scratchpad `test_gemini_cache.py`, fake API): a run stopped 3 times by the limit and resumed gave identical replies to an uninterrupted run, with no repeated calls. One 503 error was retried. SC chains are distinct, and thought parts are dropped.
+  - **Not tested against the real API.** The first session shows whether `thinkingLevel` is accepted.
+- **Gemini session 1 (29 Nov 2026):** settings accepted, `modelVersion` gemini-3.5-flash-lite on all replies. 489 API calls, 0 empty replies, 0 replies longer than the open-model limit. Stopped by the free daily limit (429, 500 RPD) at claim 56/200; all replies are cached. About 8.7 calls per claim, so roughly 3 more sessions are needed. The end message says "time limit", which is generic wording; the stop was the daily limit.
+- **DeepSeek-V4-Pro run prepared (29 Nov 2026, later):**
+  - **Plan:** entry written first in `PREREGISTRATION_confirm.md`. The user chose DeepSeek over OpenAI because thinking can be fully off.
+  - **API details** (from DeepSeek's official docs, read 29 Nov): `"thinking": {"type": "disabled"}`; temperature and top_p work in non-thinking mode; no top_k or seed; no RPM limit, 500 concurrent; 402 means balance out; peak hours 01:00-04:00 and 06:00-10:00 UTC on weekdays.
+  - **Notebook:** `AEV_MARS_Kaggle_model6.ipynb` (builder `make_kaggle_model6_notebook.py`, from the 32B notebook). It uses the same reply cache as the Gemini run, plus a cost guard ($8 at peak prices) and a safe stop on 402. It records `model`, `system_fingerprint` and any thinking text (should be none).
+  - **Offline test** (scratchpad `test_deepseek_cache.py`, fake API): a run stopped on 402, then by the cost guard, with one 503 retry, finished with greedy replies identical to an uninterrupted run and no repeated calls.
+  - **Not tested against the real API yet.**
+- **DeepSeek run withdrawn (29 Nov 2026):** the user decided against the prepaid top-up. No request was sent. The plan entry stays, with a dated withdrawal note. The notebook and builder were moved to `old_drafts/withdrawn_deepseek/`. A third-party "free" DeepSeek-Flash offer (TokenRouter, self-hosted) was considered and rejected: a different, smaller model on an unverifiable host.
+- **Gemini session 2 (29-30 Nov 2026):** the first attempt failed with 403 ("billing account has an outstanding balance") on project Cproj, after UPI autopay was cancelled; no reply was received or saved. The user disabled billing on Cproj (spend ₹0). The rerun on the same project and key restored 489 cached replies, resumed at claim 56/200, made 490 API calls (plus 31 cache hits) and stopped at the daily limit at claim 112/200. 979 replies saved in total, all `modelVersion` gemini-3.5-flash-lite, 0 empty, 2 longer than the open-model limit, 0 errors after resume. About 2 more sessions needed.
+- **Kaggle Benchmarks probe (1 Dec 2026):** `kbench_probe.ipynb` (builder `make_kbench_probe_notebook.py`) lists the models available to the account, tests which per-call settings are accepted (reasoning none, temperature, max tokens, top_p, seed) and prints usage. It uses about 12 short test prompts and no study claims. This only decides whether the free $10/day credit is usable; nothing is planned for the study yet.
+- **Gemini 4 Hydrogen run prepared (1 Dec 2026):**
+  - **Plan:** entry written first in `PREREGISTRATION_confirm.md` (1 Dec).
+  - **Notebook:** `AEV_MARS_Kaggle_model7.ipynb` (builder `make_kaggle_model7_notebook.py`, from the 32B notebook). Calls go through `kaggle_benchmarks` with `reasoning="none"`, temperature 0 (SC: 0.7 plus top_p 0.8), and a per-call seed.
+  - **Startup checks:** finds which `extra_api_params` key applies the output limit, and whether top_p is accepted.
+  - **Saving and stops:** the same reply cache. A quota or credit error is a safe stop, and the cost guard is $9 per session (estimated from text length). Reasoning traces are counted.
+  - **Offline test** (scratchpad `test_kbench_cache.py`, fake module): the startup check picks the working key; a credit stop then resume, with one retried error, gave identical replies and no repeated study calls.
+  - **Not tested on the real service yet.**
+
+## Gemini 4 Hydrogen notebook: install fix (1 Dec 2026)
+- **What:** the first commit stopped in the setup cell with "No module named 'matplotlib'". The Kaggle Benchmarks environment is missing some standard libraries. No model call was made, so nothing was spent.
+- **Fix:** cell 3 now also installs matplotlib, seaborn, scikit-learn, scipy, pandas and tqdm. The study logic is unchanged, and the offline test still passes.
+
+## Gemini 4 Hydrogen: empty-reply fix (1 Dec 2026)
+- **What:** run 1 gave empty replies, because a tight max_tokens leaves no room for visible text. The user cancelled it, and its output is discarded.
+- **Fix:**
+  - The limit is now the cap + 1024.
+  - The startup check needs real text.
+  - Empty replies are retried with seed + 1 or + 2 and never cached.
+  - Cached empties are ignored.
+  - The run stops itself if more than 10% of replies are empty.
+- **Checks:** the plan correction was written first, and the offline test passes.
+
+## Gemini 4 Hydrogen: backup two-session notebook (2 Dec 2026)
+- **What:** run 1 was still scoring on CPU at 39,500 s, close to the 12-hour limit.
+- **Backup notebook:** `AEV_MARS_Kaggle_model7.ipynb`, rebuilt. The run 1 version is saved in `old_drafts/`.
+  - In Benchmarks, it makes the calls, then stops and saves the replies.
+  - In a normal GPU notebook, it replays the saved replies and scores them.
+  - The cost estimate is multiplied by 3.5.
+- **Checks:** the plan note was written first, and the offline test passes.
+
+## Gemini 4 Hydrogen run 1: outcome (2 Dec 2026)
+- **Calls:** complete. 1,606 replies, none empty. 200 claims × 4 methods, with the same claims, order and gold labels as the 32B run.
+- **Kaggle cost:** about $7.95.
+- **Not done:** the run hit Kaggle's 12-hour limit during the CPU scoring. H1/H2/H3 analysis and final_metrics were never written.
+- **Next:** a scoring session on a normal Kaggle GPU notebook, using the two-session notebook from the 2 Dec plan note. It only replays the saved replies and makes no new calls.
+- **Gemini session 3 (2 Dec 2026):** resumed at claim 112/200, made 490 API calls (61 cache hits, the saved replies of the interrupted claim) and stopped at the daily limit at claim 176/200. One per-minute 429, waited 60 s and continued. 1,469 replies saved in total, all `modelVersion` gemini-3.5-flash-lite, 0 empty, 0 longer than the open-model limit this session (2 in total). One more session needed.
+
+## Gemini 4 Hydrogen: scoring session done (2 Dec 2026)
+- **Run:** a normal Kaggle GPU notebook replayed the saved replies. It made 0 calls ($0), took about 10 minutes, and skipped the 200 claims that were already complete.
+- **Results:** H1 was confirmed for all 4 methods. H2 primary (vs SC −0.381) was confirmed. H3a was confirmed (AUROC 0.568, CI [0.497, 0.641]), and so was H3b (0.691, CI [0.581, 0.805]).
+- **Files:** in `AEV_MARS_Results_model7/`, with the same claims and gold labels as the 32B run.
+
+## Gemini 4 Hydrogen added to the paper (2 Dec 2026)
+- **Numbers:** `AEV_MARS_journal_numbers.py` now includes model7. Every saved number recomputes ("problems: none").
+- **Paper** (`paper/aev_mars_ieee.tex`; backup in `old_drafts/aev_mars_ieee_before_gemini.tex`): now 6 runs and 5 LLMs (4 open, 1 proprietary).
+  - **Ranges:** H1 now runs from −3.6 to −41.3 points across 24 intervals. AUROC runs 0.452–0.568, and blocked-answer accuracy 69.1–85.9%.
+  - **Tables:** Table IV has a Gemini-H row, and Table V a Gemini-H column.
+  - **Text:**
+    - Method text on the Benchmarks settings and the +1024 output limit.
+    - A new run paragraph: low hallucination before pruning, so pruning had less to remove; the strongest grounding signal of the runs; 6 answers blocked.
+    - The secondary H2 vs RAG (BM25) went against AEV-MARS (3.7% vs 0.0%), and the paper says so.
+    - Confidence vs grounding: 0.627 vs 0.685.
+    - Gate cost 0.009–0.088.
+  - **Limitations:** one proprietary model on one dataset; its version can change; it needed a looser output limit.
+  - **Abstract:** 249 words.
+- **Builds:** Fig. 2 has a Gemini-H row. The docx and PDF are rebuilt (11 pages, no build warnings).
+- **Release:** 124 files, with no name left in. `upload_to_github_gemini/` holds the changed and new files for GitHub.
+- **Cost note (for the record):** run 1 was charged about $7.95 of Kaggle's free AI credit. The scoring session made 0 calls.

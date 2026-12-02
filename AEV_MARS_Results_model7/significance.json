@@ -1,0 +1,43 @@
+{
+  "pubhealth": [
+    {
+      "baseline": "rag_bm25",
+      "aev_only": 9,
+      "baseline_only": 9,
+      "p": 1.0,
+      "macro_f1_diff": -0.0015,
+      "macro_f1_diff_ci95": [
+        -0.0471,
+        0.0442
+      ],
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "baseline": "rag_dense",
+      "aev_only": 8,
+      "baseline_only": 12,
+      "p": 0.5034446716308594,
+      "macro_f1_diff": -0.0216,
+      "macro_f1_diff_ci95": [
+        -0.0666,
+        0.0241
+      ],
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "baseline": "self_consistency",
+      "aev_only": 10,
+      "baseline_only": 15,
+      "p": 0.42435622215270996,
+      "macro_f1_diff": -0.0194,
+      "macro_f1_diff_ci95": [
+        -0.0684,
+        0.0292
+      ],
+      "p_holm": 1.0,
+      "significant": false
+    }
+  ]
+}
