@@ -358,7 +358,7 @@ Tests before Kaggle:
 - The "trade-off" framing is dropped.
 - Two limitations are conceded: one 7B model, and the critic adds no F1.
 
-**Human audit received, not finished (17 Nov 2026):** `audit_sheet_Rahul.xlsx`, labelled by hand by one person.
+**Human audit received, not finished (17 Nov 2026):** `labels_annotator1.xlsx`, labelled by hand by one person.
 
 *Checks:*
 - all 150 rows are present
@@ -369,7 +369,7 @@ Tests before Kaggle:
 
 *Decision:* the labels are **not compared with the key yet**. Seeing the results could change how the last 51 rows get labelled. The user was asked to finish rows 100–150 first.
 
-**Human audit results (17 Nov 2026, `audit_sheet_Rahul.csv`, script `AEV_MARS_audit_analysis.py`, output `audit_results.json`):**
+**Human audit results (17 Nov 2026, `labels_annotator1.csv`, script `AEV_MARS_audit_analysis.py`, output `audit_results.json`):**
 
 *Checks:*
 - all 150 rows labelled (109 S, 38 N, 3 U), with the text unchanged
@@ -393,7 +393,7 @@ Tests before Kaggle:
 - The paper must report this plainly. The pruning claim has to be worded as "NLI-judged". It's also a finding in its own right: NLI-based hallucination metrics overstate the gains a human sees.
 
 *Follow-up (17 Nov 2026):*
-- The user confirmed Rahul judged more strictly in the second sitting.
+- The user confirmed Annotator 1 (an author) judged more strictly in the second sitting.
 - Each sitting separately: the gate's kept sentences are judged supported more often than its removed ones in **both** sittings (94% vs 80% in rows 1–99, 58% vs 44% in rows 100–150). The first evaluator shows the same (94% vs 73%, 55% vs 38%).
 - So strictness moves the overall level but not the direction or the gap of about 14 points.
 - A second labeller is optional, not required.
@@ -404,7 +404,7 @@ Tests before Kaggle:
 - No second labeller is available, and an AI must not stand in for a human.
 - The user asked not to lean on the audit. It will be reported **briefly**: one paragraph in an appendix and one line in Limitations, as a supporting check by one annotator, not a main result.
 - It is still reported, not dropped. `PREREGISTRATION_confirm.md` promises it, and leaving out an unfavourable check would be selective reporting.
-- The main claims rest on H3 (no human labels) and on H1 and H2, worded as NLI-judged with the robustness check. Human-to-human agreement would show whether the task itself is ambiguous (so low model-human agreement is expected) or whether the NLI judges are poor. It would also settle the drift between sittings. Ask Rahul what changed between the sittings.
+- The main claims rest on H3 (no human labels) and on H1 and H2, worded as NLI-judged with the robustness check. Human-to-human agreement would show whether the task itself is ambiguous (so low model-human agreement is expected) or whether the NLI judges are poor. It would also settle the drift between sittings. Ask Annotator 1 (an author) what changed between the sittings.
 
 **Second-model check prepared (17 Nov 2026, not run yet):**
 
@@ -627,7 +627,7 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
   - `notebooks/`: the v3 and confirmation notebooks
   - `scripts/`: the diagnostic, robustness, grounding-signal and audit scripts
   - `results/`: the v3 and confirmation results, `robust.json`, `diag.json`, `grounding_signal_confirm.json` and `audit_results.json`
-  - `audit/`: the audit folder and Rahul's sheets
+  - `audit/`: the audit folder and Annotator 1 (an author)'s sheets
 - **Why:** to keep the paper's inputs together before writing starts. The originals stay in place, and the scripts still expect to run from the project root.
 - **Note:** this copy of the log was taken before this entry was added.
 
@@ -725,7 +725,7 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
   - **Abstract:** the pruning result now reads "sentences an inference model judged unsupported", since a human sees a smaller effect. "Four methods tested" became "four methods" to stay within 250 words; the abstract is 249.
   - **Second LLM:** a placeholder stating the plan (Mistral-7B-Instruct-v0.3, 200 fresh claims, seed 44), which was fixed in writing before the run. Results are to be added whatever they show. Mistral is now cited, so all 41 bib entries are in use.
 - **Step 8, Discussion, Limitations, Conclusion, Data availability and Acknowledgment:**
-  - **Rahul is an author** (user confirmed). The human check now says "One of the authors, blind to the gate's decisions", and Limitations says the annotator is an author.
+  - **Annotator 1 (an author) is an author** (user confirmed). The human check now says "One of the authors, blind to the gate's decisions", and Limitations says the annotator is an author.
   - **New fact checked:** the critic disagreed with 84–91% of verdicts. That is 253/300, 252/300 and 278/307 on v3, and 254/300 on the confirmation run, counted from `critic_agrees` in the saved outputs.
   - **Fixed from the long draft:**
     - Its Conclusion called the 76% blocked-correct result "preregistered". It is post hoc (fixed before running), so the wording now says "in our experiments".
@@ -760,7 +760,7 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
     - "blocking together with the confidence threshold"
     - the definition of the mean grounding score
     - the corrected figure caption
-    - Rahul named as an author-annotator
+    - Annotator 1 (an author) named as an author-annotator
     - the verified references
     - the humanizer pass
   - **Sections that keep their fuller journal length:**
@@ -931,7 +931,7 @@ Send me the results zip. I'll then redraft the paper from the new numbers: Resul
     - the small models run first
   - **Rerun check passed:** re-scoring 25 saved Mistral AEV-MARS answers matches the saved gate exactly (gap 0.0000) and evaluator 1 within 0.0017.
 - **Second-round human check prepared** (`make_annotator_pack.py` → `AEV_MARS_human_audit_round2/`), for 2 labellers who are not authors:
-  - **Part 1:** the same 150 blind sentences Rahul labelled, so agreement among three people is measured on identical items.
+  - **Part 1:** the same 150 blind sentences Annotator 1 (an author) labelled, so agreement among three people is measured on identical items.
   - **Part 2:** 40 pruned explanations from the unseen claims (10 per method, seed 46, shuffled). Each is rated for "still explains the verdict" (Yes/Partly/No) and "lost a key reason" (Yes/No). The method is hidden in `explanation_key_DO_NOT_OPEN.csv`.
   - **Part 2 shows the model's own wording.** The gate's trimmed sentences read as fragments ("s indicate that…"), so the original wording is used instead. An assert checks that exactly the gate's sentences are selected.
   - **Format:** Excel files with dropdowns (`openpyxl` installed `--user`). The instructions say to work alone, by hand, with no AI tools.
